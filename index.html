@@ -833,6 +833,10 @@
       .cart-item .ci-name strong { display: block; font-size: .96rem; }
       .cart-item .ci-name span { color: var(--ink-soft); font-size: .82rem; }
       .cart-item .qty-btn { width: 37px; height: 37px; font-size: 1.05rem; }
+      .co-fields { display: grid; gap: 8px; margin: 2px 0 12px; }
+      .co-fields[hidden] { display: none; }
+      .co-field > span { display: block; font-size: .85rem; font-weight: 700; margin-bottom: 3px; }
+      .co-field input, .co-field textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; font: inherit; font-size: .92rem; background: var(--card); color: var(--ink); resize: vertical; }
       .cart-item .qty-num { font-size: .98rem; min-width: 21px; }
       .cart-foot { border-top: 1px solid var(--line); background: var(--card); padding: 15px 17px calc(15px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 9px; }
       .cart-foot .cf-note { margin: 0; color: var(--ink-soft); font-size: .89rem; text-align: center; }
@@ -1869,6 +1873,16 @@
       <div class="cart-items" id="cart-items"></div>
       <div class="cart-foot">
         <p class="cf-note" data-en="Rates for your items will be confirmed on WhatsApp. Pay in cash when you pick up your order." data-ur="آپ کے سامان کے ریٹ واٹس ایپ پر بتا دیے جائیں گے۔ ادائیگی سامان لیتے وقت نقد ہوگی۔">آپ کے سامان کے ریٹ واٹس ایپ پر بتا دیے جائیں گے۔ ادائیگی سامان لیتے وقت نقد ہوگی۔</p>
+        <div class="co-fields" id="co-fields" hidden>
+          <label class="co-field">
+            <span data-en="Your name" data-ur="آپ کا نام">آپ کا نام</span>
+            <input type="text" id="co-name" autocomplete="name" data-en-ph="Name (optional)" data-ur-ph="نام (اختیاری)" placeholder="نام (اختیاری)" aria-label="Name" />
+          </label>
+          <label class="co-field">
+            <span data-en="Delivery address" data-ur="ڈیلیوری کا پتہ">ڈیلیوری کا پتہ</span>
+            <textarea id="co-address" rows="2" autocomplete="street-address" data-en-ph="Delivery address (optional)" data-ur-ph="ڈیلیوری کا پتہ (اختیاری)" placeholder="ڈیلیوری کا پتہ (اختیاری)" aria-label="Delivery address"></textarea>
+          </label>
+        </div>
         <a class="btn btn-wa" id="cart-send" href="https://wa.me/923004451380" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.9-4.45 9.9-9.91C21.94 6.45 17.5 2 12.04 2Zm0 18.13a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24 4.54 0 8.24 3.7 8.24 8.24 0 4.55-3.7 8.24-8.24 8.24Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.14.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.51.11-.11.25-.29.37-.43.12-.15.16-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.56-1.35-.77-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.22.25-.86.85-.86 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.6.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.15-1.18-.06-.1-.23-.16-.48-.28Z"/></svg>
           <span data-en="Send order on WhatsApp" data-ur="واٹس ایپ پر آرڈر بھیجیں">واٹس ایپ پر آرڈر بھیجیں</span>
@@ -2951,9 +2965,11 @@
           if (!ids.length) {
             cartItemsEl.innerHTML = '<div class="cart-empty">' + ICONS.cart + '<p>' + esc(STR[lang].cartEmpty) + '</p></div>';
             cartSend.setAttribute("disabled", "");
+            $("co-fields").hidden = true;
             return;
           }
           cartSend.removeAttribute("disabled");
+          $("co-fields").hidden = false;
           var h = "";
           ids.forEach(function (id) {
             var it = itemOf(id);
@@ -2981,6 +2997,10 @@
             lines.push(line);
           });
           if (pricedTotal > 0) lines.push((lang === "ur" ? "کل (قیمت والا سامان)" : "Total (priced items)") + ": " + fmtRs(pricedTotal) + " — " + STR[lang].codLine);
+          var coName = $("co-name").value.trim();
+          var coAddr = $("co-address").value.trim();
+          if (coName) lines.push((lang === "ur" ? "نام" : "Name") + ": " + coName);
+          if (coAddr) lines.push((lang === "ur" ? "پتہ" : "Address") + ": " + coAddr);
           cartSend.href = waUrl(lines.join("\n"));
         }
         function openCart() {
@@ -2998,6 +3018,8 @@
         $("foot-cart").addEventListener("click", openCart);
         $("cart-close").addEventListener("click", closeCart);
         overlay.addEventListener("click", closeCart);
+        $("co-name").addEventListener("input", renderCart);
+        $("co-address").addEventListener("input", renderCart);
 
         /* ----- plain WhatsApp links (no cart) ----- */
         function refreshWaLinks() {
