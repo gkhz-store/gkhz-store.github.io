@@ -1949,6 +1949,8 @@
           store: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 4.6 3h14.8L21 9.5"/><path d="M4 9.5V21h16V9.5"/><path d="M9.5 21v-6h5v6"/><path d="M3 9.5a2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 2.8-2.6"/></svg>'
         };
 
+        var HEART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+
         var CATS = [
           { id: "grains",     en: "Rice & Grains",  ur: "چاول اور اناج",     icon: "grains" },
           { id: "oilghee",    en: "Oil & Ghee",     ur: "تیل اور گھی",       icon: "oilghee" },
@@ -2597,8 +2599,8 @@
           m.hidden = !open;
           this.setAttribute("aria-expanded", open ? "true" : "false");
         });
-        $("soon-close").addEventListener("click", hideSoon);
-        $("soon-overlay").addEventListener("click", hideSoon);
+        var scBtn = $("soon-close"); if (scBtn) scBtn.addEventListener("click", hideSoon);
+        var scOv = $("soon-overlay"); if (scOv) scOv.addEventListener("click", hideSoon);
         document.addEventListener("keydown", function (e) { if (e.key === "Escape") hideSoon(); });
         $("news-form").addEventListener("submit", function (e) {
           e.preventDefault();
