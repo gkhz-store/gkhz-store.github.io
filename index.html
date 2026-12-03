@@ -3015,7 +3015,7 @@
         }
         $("cart-open").addEventListener("click", openCart);
         $("cart-open-b").addEventListener("click", openCart);
-        $("foot-cart").addEventListener("click", openCart);
+        var fc = $("foot-cart"); if (fc) fc.addEventListener("click", openCart);
         $("cart-close").addEventListener("click", closeCart);
         overlay.addEventListener("click", closeCart);
         $("co-name").addEventListener("input", renderCart);
