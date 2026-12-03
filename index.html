@@ -654,6 +654,8 @@
       .review-item-stars { color: #d4a017; font-size: 1.05rem; letter-spacing: 2px; margin: 0 0 4px; }
       .review-item-name { font-weight: 700; margin: 0 0 4px; }
       .review-item-text { margin: 0; line-height: 1.6; }
+      #review-photo-preview img { max-width: 160px; border-radius: 8px; margin-top: 8px; }
+      .review-item-photo img { max-width: 180px; border-radius: 8px; margin: 4px 0; }
       .review-send-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
 
       /* ---------- contact cards ---------- */
@@ -1713,6 +1715,12 @@
                       data-en-ph="Write a short review — how was this item?" data-ur-ph="چھوٹا سا ریویو لکھیں — یہ سامان کیسا لگا؟"
                       placeholder="چھوٹا سا ریویو لکھیں — یہ سامان کیسا لگا؟"></textarea>
                   </div>
+                  <div class="review-field">
+                    <label class="review-label" for="review-photo" data-en="Product photo (optional)" data-ur="سامان کی تصویر (اگر چاہیں)">سامان کی تصویر (اگر چاہیں)</label>
+                    <input type="file" id="review-photo" accept="image/*" />
+                    <div id="review-photo-preview" hidden><img id="review-photo-img" alt="" /></div>
+                    <p class="review-note" data-en="Choose a photo of the product you bought. After WhatsApp opens with your review, attach the same photo in that chat — then it will appear here with your review." data-ur="خریدے ہوئے سامان کی تصویر چنیں۔ ریویو کے ساتھ واٹس ایپ کھلنے پر وہی تصویر اسی چیٹ میں اٹیچ کر دیں — پھر وہ آپ کے ریویو کے ساتھ یہاں دکھائی دے گی۔">خریدے ہوئے سامان کی تصویر چنیں۔ ریویو کے ساتھ واٹس ایپ کھلنے پر وہی تصویر اسی چیٹ میں اٹیچ کر دیں — پھر وہ آپ کے ریویو کے ساتھ یہاں دکھائی دے گی۔</p>
+                  </div>
                   <p class="review-hint" id="review-hint" hidden></p>
                   <div class="review-send-row">
                     <button type="submit" class="btn btn-wa" id="review-send">
@@ -2238,6 +2246,7 @@
             reviewFor: "سامان",
             reviewFrom: "نام",
             reviewNeed: "پہلے اسٹار چنیں (1 سے 5) اور چھوٹا سا ریویو لکھیں، پھر بھیجیں۔",
+            reviewPhotoLine: "تصویر: سامان کی تصویر اسی چیٹ میں الگ سے بھیجی جائے گی",
             codLine: "کیش آن ڈیلیوری دستیاب ہے",
             oos: "اسٹاک ختم",
             cartEmpty: "آپ کا کارٹ خالی ہے۔ سامان چن کر کارٹ میں ڈالیں۔",
@@ -2263,6 +2272,7 @@
             reviewFor: "Item",
             reviewFrom: "Name",
             reviewNeed: "Please pick a star rating (1 to 5) and write a short review first.",
+            reviewPhotoLine: "Photo: the product photo will be sent separately in this chat",
             codLine: "Cash on Delivery available",
             oos: "Out of Stock",
             cartEmpty: "Your cart is empty. Pick items and add them to the cart.",
@@ -2789,6 +2799,7 @@
           if (sub) sub.hidden = true;
           box.innerHTML = list.map(function (r) {
             return '<article class="review-item"><p class="review-item-stars" aria-label="' + r.stars + ' out of 5 stars">' + starsText(r.stars) + '</p>' +
+              (r.img ? '<p class="review-item-photo"><img src="' + esc(r.img) + '" alt="" loading="lazy" /></p>' : '') +
               (r.name ? '<p class="review-item-name">' + esc(r.name) + '</p>' : '') +
               '<p class="review-item-text">' + esc(r.text) + '</p></article>';
           }).join("");
@@ -2952,6 +2963,9 @@
           var nameEl = $("review-name"); if (nameEl) nameEl.value = "";
           var textEl = $("review-text"); if (textEl) textEl.value = "";
           var hint = $("review-hint"); if (hint) { hint.hidden = true; hint.textContent = ""; }
+          reviewPhotoChosen = false;
+          var phEl = $("review-photo"); if (phEl) phEl.value = "";
+          var phPrev = $("review-photo-preview"); if (phPrev) phPrev.hidden = true;
           updateStarPicker();
         }
         var starBtns = $("star-picker").querySelectorAll("[data-star]");
@@ -2972,6 +2986,18 @@
             if (first) first.focus();
           }
         });
+        var reviewPhotoChosen = false;
+        var photoInput = $("review-photo");
+        if (photoInput) photoInput.addEventListener("change", function () {
+          var f = this.files && this.files[0];
+          var prev = $("review-photo-preview"), img = $("review-photo-img");
+          reviewPhotoChosen = !!(f && f.type && f.type.indexOf("image/") === 0);
+          if (reviewPhotoChosen && prev && img) {
+            var rd = new FileReader();
+            rd.onload = function (e) { img.src = e.target.result; prev.hidden = false; };
+            rd.readAsDataURL(f);
+          } else if (prev) { prev.hidden = true; if (img) img.removeAttribute("src"); }
+        });
         $("review-form").addEventListener("submit", function (e) {
           e.preventDefault();
           var text = $("review-text").value.trim();
@@ -2991,6 +3017,7 @@
           var nm = $("review-name").value.trim();
           if (nm) lines.push(STR[lang].reviewFrom + ": " + nm);
           lines.push(text);
+          if (reviewPhotoChosen) lines.push(STR[lang].reviewPhotoLine);
           window.open(waUrl(lines.join("\n")), "_blank", "noopener");
           resetReviewForm();
         });
