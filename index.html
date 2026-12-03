@@ -648,6 +648,12 @@
       .review-hint { color: #b42318; font-size: .9rem; margin: 0 0 10px; font-weight: 600; }
       @media (prefers-color-scheme: dark) { .review-hint { color: #ff9a8a; } }
       .review-note { color: var(--ink-soft); font-size: .86rem; margin-top: 9px; }
+      .p-stars .stars-filled { font-family: "Satoshi", sans-serif; color: #d4a017; font-size: .92rem; letter-spacing: 1px; line-height: 1; }
+      .review-list { margin-top: 6px; }
+      .review-item { border-top: 1px solid var(--line); padding: 12px 2px; }
+      .review-item-stars { color: #d4a017; font-size: 1.05rem; letter-spacing: 2px; margin: 0 0 4px; }
+      .review-item-name { font-weight: 700; margin: 0 0 4px; }
+      .review-item-text { margin: 0; line-height: 1.6; }
       .review-send-row { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
 
       /* ---------- contact cards ---------- */
@@ -1546,7 +1552,7 @@
                 <h1 class="d-title" id="d-title">—</h1>
                 <p class="d-meta" id="d-meta">—</p>
                 <p class="p-stars" style="font-size:.9rem; margin-bottom:10px;">
-                  <span class="stars-empty" aria-hidden="true" style="font-size:1.05rem;">☆☆☆☆☆</span>
+                  <span class="stars-empty" id="d-stars" aria-hidden="true" style="font-size:1.05rem;">☆☆☆☆☆</span>
                   <a href="#reviews-section" id="d-reviews-link" style="color:var(--brand-deep); font-weight:600;" data-en="No reviews yet — be the first to review" data-ur="ابھی تک کوئی ریویو نہیں — سب سے پہلے ریویو آپ لکھیں">ابھی تک کوئی ریویو نہیں — سب سے پہلے ریویو آپ لکھیں</a>
                 </p>
                 <div class="d-price">
@@ -1669,14 +1675,16 @@
               </div>
 
               <div class="review-empty">
-                <div class="review-stars-big" role="img" aria-label="No rating yet — 0 out of 5 stars">☆☆☆☆☆</div>
-                <p class="review-none" data-en="No reviews yet — be the first to review" data-ur="ابھی تک کوئی ریویو نہیں — سب سے پہلے ریویو آپ لکھیں">ابھی تک کوئی ریویو نہیں — سب سے پہلے ریویو آپ لکھیں</p>
-                <p class="review-sub" data-en="No customer has bought and reviewed this item yet, so there are no stars or reviews to show." data-ur="ابھی تک کسی گاہک نے یہ سامان خرید کر ریویو نہیں دیا، اس لیے دکھانے کے لیے کوئی اسٹار یا ریویو نہیں ہے۔">ابھی تک کسی گاہک نے یہ سامان خرید کر ریویو نہیں دیا، اس لیے دکھانے کے لیے کوئی اسٹار یا ریویو نہیں ہے۔</p>
+                <div class="review-stars-big" id="review-stars-big" role="img" aria-label="No rating yet — 0 out of 5 stars">☆☆☆☆☆</div>
+                <p class="review-none" id="review-none" data-en="No reviews yet — be the first to review" data-ur="ابھی تک کوئی ریویو نہیں — سب سے پہلے ریویو آپ لکھیں">ابھی تک کوئی ریویو نہیں — سب سے پہلے ریویو آپ لکھیں</p>
+                <p class="review-sub" id="review-sub" data-en="No customer has bought and reviewed this item yet, so there are no stars or reviews to show." data-ur="ابھی تک کسی گاہک نے یہ سامان خرید کر ریویو نہیں دیا، اس لیے دکھانے کے لیے کوئی اسٹار یا ریویو نہیں ہے۔">ابھی تک کسی گاہک نے یہ سامان خرید کر ریویو نہیں دیا، اس لیے دکھانے کے لیے کوئی اسٹار یا ریویو نہیں ہے۔</p>
                 <button type="button" class="btn btn-brand" id="review-open-btn" aria-expanded="false">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3Z"/><path d="m15 5 4 4"/></svg>
                   <span data-en="Write a review" data-ur="ریویو لکھیں">ریویو لکھیں</span>
                 </button>
               </div>
+
+              <div class="review-list" id="review-list"></div>
 
               <div class="review-form-wrap" id="review-form-wrap" hidden>
                 <form id="review-form" novalidate>
@@ -1950,6 +1958,19 @@
         };
 
         var HEART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>';
+
+        /* ----- customer reviews (shown under each product) -----
+           A review first arrives on the shop WhatsApp. Real reviews
+           are added here by the shop owner, and then every customer
+           sees them under the product, with stars. Never add a fake
+           review — only reviews real customers actually sent. */
+        var REVIEWS = {
+          // Real reviews only, e.g.:
+          // "anjeer": [ { name: "Ahmed", stars: 5, text: "Bohat achi anjeer hai." } ]
+        };
+        function reviewsOf(id) { return REVIEWS[id] || []; }
+        function starsText(n) { var s = ""; for (var i = 1; i <= 5; i++) s += i <= Math.round(n) ? "★" : "☆"; return s; }
+        function avgRating(id) { var r = reviewsOf(id); if (!r.length) return 0; var t = 0; for (var i = 0; i < r.length; i++) t += r[i].stars; return Math.round((t / r.length) * 10) / 10; }
 
         var CATS = [
           { id: "grains",     en: "Rice & Grains",  ur: "چاول اور اناج",     icon: "grains" },
@@ -2404,7 +2425,10 @@
           var photo = it.images
             ? '<div class="p-photo has-photo">' + heartBtn + '<img src="' + it.images[0] + '" alt="' + esc(it[lang]) + '" loading="lazy" />' + discTagHTML(it) + oosTagHTML(it) + '<span class="p-cat">' + esc(c[lang]) + '</span></div>'
             : '<div class="p-photo">' + heartBtn + ICONS[c.icon] + discTagHTML(it) + oosTagHTML(it) + '<span class="p-cat">' + esc(c[lang]) + '</span></div>';
-          var starsLine = '<p class="p-stars"><span class="stars-empty" aria-hidden="true">☆☆☆☆☆</span><span>' + esc(STR[lang].noReviews) + '</span></p>';
+          var rv = reviewsOf(it.id), av = avgRating(it.id);
+          var starsLine = rv.length
+            ? '<p class="p-stars"><span class="stars-filled" aria-hidden="true">' + starsText(av) + '</span><span>' + av + ' (' + rv.length + (lang === "ur" ? ' ریویو' : rv.length === 1 ? ' review' : ' reviews') + ')</span></p>'
+            : '<p class="p-stars"><span class="stars-empty" aria-hidden="true">☆☆☆☆☆</span><span>' + esc(STR[lang].noReviews) + '</span></p>';
           var descTxt = lang === "ur" ? (it.descUr || it.descEn) : it.descEn;
           var descHTML = descTxt ? '<p class="p-desc">' + esc(descTxt) + '</p>' : "";
           var priceBlock = it.price
@@ -2739,12 +2763,42 @@
           if (which === 2) return '<img src="assets/img/img-27ee1041909a.webp" alt="' + esc(it[lang]) + '" />';
           return ICONS[c.icon];
         }
+        function renderReviews(id) {
+          var list = reviewsOf(id), av = avgRating(id);
+          var starsEl = $("d-stars");
+          if (starsEl) {
+            starsEl.textContent = list.length ? starsText(av) : "☆☆☆☆☆";
+            starsEl.className = list.length ? "stars-filled" : "stars-empty";
+          }
+          var link = $("d-reviews-link");
+          if (link) link.textContent = list.length
+            ? starsText(av) + " " + av + " — " + list.length + (lang === "ur" ? " ریویو" : list.length === 1 ? " review" : " reviews")
+            : STR[lang].noReviewsFirst;
+          var big = $("review-stars-big"), none = $("review-none"), sub = $("review-sub"), box = $("review-list");
+          if (!box) return;
+          if (!list.length) {
+            if (big) { big.textContent = "☆☆☆☆☆"; big.setAttribute("aria-label", "No rating yet — 0 out of 5 stars"); }
+            if (none) none.hidden = false;
+            if (sub) sub.hidden = false;
+            box.innerHTML = "";
+            return;
+          }
+          if (big) { big.textContent = starsText(av); big.setAttribute("aria-label", av + " out of 5 stars"); }
+          if (none) { none.hidden = false; none.textContent = av + " — " + list.length + (lang === "ur" ? " ریویو" : list.length === 1 ? " review" : " reviews"); }
+          if (sub) sub.hidden = true;
+          box.innerHTML = list.map(function (r) {
+            return '<article class="review-item"><p class="review-item-stars" aria-label="' + r.stars + ' out of 5 stars">' + starsText(r.stars) + '</p>' +
+              (r.name ? '<p class="review-item-name">' + esc(r.name) + '</p>' : '') +
+              '<p class="review-item-text">' + esc(r.text) + '</p></article>';
+          }).join("");
+        }
         function openProduct(id) {
           var it = itemOf(id);
           if (!it) return;
           detailId = id;
           detailQty = Math.max(1, cart[id] || 1);
           resetReviewForm();
+          renderReviews(id);
           var c = catOf(it.cat);
           $("d-title").textContent = it[lang];
           $("d-meta").textContent = c[lang] + " • " + unitOf(it);
@@ -2937,6 +2991,7 @@
           if (nm) lines.push(STR[lang].reviewFrom + ": " + nm);
           lines.push(text);
           window.open(waUrl(lines.join("\n")), "_blank", "noopener");
+          resetReviewForm();
         });
 
         /* ----- cart ----- */
