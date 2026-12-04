@@ -60,7 +60,7 @@
           "description": "Online general store in Lahore — Anjeer (dried figs), Akhrot (walnuts), Apple Hair Color and everyday personal-care items, with Cash on Delivery. Order on WhatsApp or by phone; no sign-up.",
           "telephone": "+92 300 4451380",
           "address": { "@type": "PostalAddress", "addressLocality": "Lahore", "addressCountry": "PK" },
-          "paymentAccepted": "Cash on Delivery"
+          "paymentAccepted": "Cash on Delivery, Easypaisa, JazzCash, Online Payment, Bank Transfer"
         }
       ]
     }
@@ -766,10 +766,13 @@
       .offer-pay svg { width: 30px; height: 30px; color: var(--highlight); flex: none; }
       .offer-pay strong { color: var(--highlight); font-size: 1.05rem; }
       .offer-pay span { color: #f5e9d3; font-size: .9rem; }
-      .pay-mini { display: inline-flex; gap: 6px; }
-      .pay-mini b { background: #fff; color: #1a1f71; border-radius: 5px; padding: 2px 8px; font-size: .8rem; font-style: italic; }
-      .pay-mini b.mc { color: #eb001b; font-style: normal; }
-      .pay-mini b.ep { color: #7ac142; font-style: normal; }
+      .pay-mini { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+      .pay-mini b { background: #fff; border-radius: 5px; padding: 2px 8px; font-size: .8rem; font-style: normal; }
+      .pay-mini b.ep { color: #5da130; }
+      .pay-mini b.jc { color: #ed1c24; }
+      .pay-mini b.op { color: #0b5fa5; }
+      .pay-mini b.bt { color: #5b3a29; }
+      .pay-mini b.cod { color: #1b5e20; }
       .newsletter-panel { background: linear-gradient(135deg, #3a1f0d, #5b3a29 60%, #2e1c11); border: 2px solid var(--highlight); text-align: center; }
       .newsletter-panel h2 { color: var(--highlight); }
       .newsletter-panel p { color: #f5e9d3; }
@@ -1205,7 +1208,7 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>
                 <strong data-en="Secure Payments" data-ur="محفوظ ادائیگی">Secure Payments</strong>
                 <span data-en="Shop Safe &amp; Secure" data-ur="محفوظ خریداری کریں">Shop Safe &amp; Secure</span>
-                <span class="pay-mini"><b>VISA</b><b class="mc">Mastercard</b><b class="ep">easypaisa</b></span>
+                <span class="pay-mini"><b class="ep">easypaisa</b><b class="jc">JazzCash</b><b class="op">Online Payment</b><b class="bt">Bank Transfer</b><b class="cod">Cash on Delivery</b></span>
               </button>
             </div>
           </div>
