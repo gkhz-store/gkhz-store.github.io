@@ -12,7 +12,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png" />
-    <link rel="apple-touch-icon" href="assets/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <link rel="manifest" href="manifest.json" />
+    <meta name="theme-color" content="#2e1c11" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="GKHZ" />
     <meta name="robots" content="index, follow" />
     <meta name="google-site-verification" content="o3MwosmTcZNOIlUBfbmFRXZv4kcEG_1_kjvq1WAMMWA" />
     <meta name="google-site-verification" content="PCTk6mugENgbBRDVHv9ToZJYmYT5vQc6EUI0T94Vrw4" />
@@ -3316,6 +3322,14 @@
 </div>
 <script>
 (function(){function loadGTM(){var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id=G-RZMJJLWQDH';document.head.appendChild(s);}window.gkhzConsent=function(yes){try{localStorage.setItem('gkhz-consent',yes?'yes':'no');}catch(e){}var b=document.getElementById('cookie-banner');if(b)b.hidden=true;if(yes)loadGTM();};try{var c=localStorage.getItem('gkhz-consent');if(c==='yes'){loadGTM();}else if(c!=='no'){var b=document.getElementById('cookie-banner');if(b)b.hidden=false;}}catch(e){var b2=document.getElementById('cookie-banner');if(b2)b2.hidden=false;}})();
+</script>
+<script>
+/* GKHZ app: register the service worker so the shop installs like an app. */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  });
+}
 </script>
 
 </body>
