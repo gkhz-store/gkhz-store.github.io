@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.gkhz_store.twa",
+        "sha256_cert_fingerprints": ["9B:81:26:A1:B1:DD:E9:A2:B6:B1:9D:7A:0D:E0:AC:C0:4C:A8:00:04:AB:10:9C:CA:BE:B2:D1:7F:BE:74:60:75"]
+      }
+    }]
