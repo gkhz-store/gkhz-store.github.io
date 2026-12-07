@@ -3538,6 +3538,7 @@ if ('serviceWorker' in navigator) {
   <div id="auth-account" class="auth-account" hidden>
     <strong id="auth-account-name"></strong>
     <span id="auth-account-email" dir="ltr"></span>
+    <div id="auth-account-details" style="margin-top:16px;text-align:start"></div>
     <div id="auth-owner-stats" hidden style="margin-top:16px;text-align:start">
       <strong id="auth-owner-title">Owner stats</strong>
       <p class="auth-msg" id="auth-owner-values">…</p>
@@ -3589,6 +3590,7 @@ if ('serviceWorker' in navigator) {
       showPassword: "Show password", hidePassword: "Hide password",
       failed: "Something went wrong. Please check your email and password and try again.",
       working: "Please wait…",
+      detailsTitle: "Account details", detailName: "Name", detailEmail: "Email", detailStatus: "Account status", detailConfirmed: "Email confirmed", detailPending: "Email confirmation pending", detailSince: "Member since", detailLastLogin: "Last sign in", detailOrders: "Orders are placed on WhatsApp. Your account details are shown here after sign in.",
       ownerStats: "Owner stats",
       ownerValues: function (v) { return "Website visitors: " + v.website_visitors + " · App phones: " + v.app_phones + " · Sign-ups: " + v.signups; }
     },
@@ -3606,6 +3608,7 @@ if ('serviceWorker' in navigator) {
       showPassword: "پاس ورڈ دکھائیں", hidePassword: "پاس ورڈ چھپائیں",
       failed: "کچھ مسئلہ ہوا۔ ای میل اور پاس ورڈ دیکھ کر دوبارہ کوشش کریں۔",
       working: "براہ کرم انتظار کریں…",
+      detailsTitle: "اکاؤنٹ کی تفصیل", detailName: "نام", detailEmail: "ای میل", detailStatus: "اکاؤنٹ کی حالت", detailConfirmed: "ای میل کی تصدیق ہو گئی", detailPending: "ای میل کی تصدیق باقی ہے", detailSince: "ممبر بنے", detailLastLogin: "آخری سائن ان", detailOrders: "آرڈر واٹس ایپ پر ہوتا ہے۔ سائن ان کے بعد آپ کے اکاؤنٹ کی تفصیل یہاں نظر آئے گی۔",
       ownerStats: "اونر کے اعداد",
       ownerValues: function (v) { return "ویب سائٹ وزٹرز: " + v.website_visitors + " · ایپ والے فون: " + v.app_phones + " · سائن اپ: " + v.signups; }
     }
@@ -3699,8 +3702,24 @@ if ('serviceWorker' in navigator) {
       $("auth-main").hidden = true;
       $("auth-account").hidden = false;
       var meta = session.user.user_metadata || {};
-      $("auth-account-name").textContent = meta.full_name || meta.name || x.signedIn;
+      var displayName = meta.full_name || meta.name || x.signedIn;
+      $("auth-account-name").textContent = displayName;
       $("auth-account-email").textContent = session.user.email || "";
+      var fmtDate = function (v) { if (!v) return "—"; var d = new Date(v); return isNaN(d) ? "—" : d.toLocaleDateString(lang() === "en" ? "en-GB" : "ur-PK", { day: "numeric", month: "short", year: "numeric" }); };
+      var confirmed = !!(session.user.email_confirmed_at || session.user.confirmed_at);
+      var rows = [
+        [x.detailName, displayName],
+        [x.detailEmail, session.user.email || "—"],
+        [x.detailStatus, confirmed ? x.detailConfirmed : x.detailPending],
+        [x.detailSince, fmtDate(session.user.created_at)],
+        [x.detailLastLogin, fmtDate(session.user.last_sign_in_at)]
+      ];
+      var detailsHtml = "<strong>" + x.detailsTitle + "</strong>";
+      rows.forEach(function (r) { detailsHtml += "<p class=\"auth-msg\" style=\"margin:8px 0\"><b>" + r[0] + ":</b> <span dir=\"auto\"></span></p>"; });
+      detailsHtml += "<p class=\"auth-msg\">" + x.detailOrders + "</p>";
+      $("auth-account-details").innerHTML = detailsHtml;
+      var detailSpans = $("auth-account-details").querySelectorAll("span");
+      rows.forEach(function (r, i) { if (detailSpans[i]) detailSpans[i].textContent = r[1]; });
       var isOwner = (session.user.email || "").toLowerCase() === "onlinapps307@gmail.com";
       $("auth-owner-stats").hidden = !isOwner;
       $("auth-owner-title").textContent = x.ownerStats;
