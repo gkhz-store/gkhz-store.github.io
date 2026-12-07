@@ -3489,6 +3489,11 @@ if ('serviceWorker' in navigator) {
   .auth-field { display: block; margin-bottom: 12px; font-weight: 700; }
   .auth-field input { display: block; width: 100%; margin-top: 5px; min-height: 48px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; background: var(--bg); color: var(--ink); }
   .auth-field input:focus { outline: 3px solid var(--highlight); outline-offset: 1px; }
+  .auth-password-wrap { position: relative; }
+  .auth-password-wrap input { padding-inline-end: 52px; }
+  .auth-eye { position: absolute; top: 50%; inset-inline-end: 6px; transform: translateY(-50%); border: 0; background: transparent; cursor: pointer; width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center; color: var(--ink); }
+  .auth-eye svg { width: 23px; height: 23px; }
+  .auth-hint { display: block; margin-top: 6px; color: var(--ink-soft); font-size: .86rem; font-weight: 400; }
   .auth-submit { width: 100%; margin-top: 4px; }
   .auth-link { display: block; margin: 12px auto 0; border: 0; background: transparent; color: var(--brand-deep); cursor: pointer; font-weight: 700; text-decoration: underline; }
   .auth-msg { margin: 14px 0 0; padding: 11px 12px; border-radius: 10px; background: var(--brand-tint); color: var(--ink); font-size: .94rem; }
@@ -3518,7 +3523,13 @@ if ('serviceWorker' in navigator) {
       </label>
       <label class="auth-field">
         <span id="auth-password-label">Password</span>
-        <input id="auth-password" type="password" autocomplete="current-password" required minlength="6" dir="ltr" />
+        <span class="auth-password-wrap">
+          <input id="auth-password" type="password" autocomplete="current-password" required minlength="8" dir="ltr" />
+          <button type="button" class="auth-eye" id="auth-eye" aria-label="Show password" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </span>
+        <small class="auth-hint" id="auth-password-hint"></small>
       </label>
       <button type="submit" class="btn btn-brand auth-submit" id="auth-submit">Sign in</button>
       <button type="button" class="auth-link" id="auth-forgot">Forgot password?</button>
@@ -3573,7 +3584,9 @@ if ('serviceWorker' in navigator) {
       welcome: "Welcome! You are signed in.",
       reset: "If this email has an account, a password reset link has been sent to it.",
       needEmail: "Please write your email first.",
-      needPassword: "Password must be at least 6 characters.",
+      needPassword: "Password must be at least 8 characters, with a letter, a number and a special character.",
+      passwordHint: "At least 8 characters — include a letter, a number and a special character (like ! @ # $).",
+      showPassword: "Show password", hidePassword: "Hide password",
       failed: "Something went wrong. Please check your email and password and try again.",
       working: "Please wait…",
       ownerStats: "Owner stats",
@@ -3588,7 +3601,9 @@ if ('serviceWorker' in navigator) {
       welcome: "خوش آمدید! آپ سائن ان ہو گئے ہیں۔",
       reset: "اگر اس ای میل کا اکاؤنٹ ہے تو پاس ورڈ بدلنے کا لنک بھیج دیا گیا ہے۔",
       needEmail: "پہلے اپنی ای میل لکھیں۔",
-      needPassword: "پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔",
+      needPassword: "پاس ورڈ کم از کم 8 حروف کا ہو، اس میں ایک حرف، ایک نمبر اور ایک خاص نشان ضرور ہو۔",
+      passwordHint: "کم از کم 8 حروف — ایک حرف، ایک نمبر اور ایک خاص نشان (جیسے ! @ # $) ضرور شامل کریں۔",
+      showPassword: "پاس ورڈ دکھائیں", hidePassword: "پاس ورڈ چھپائیں",
       failed: "کچھ مسئلہ ہوا۔ ای میل اور پاس ورڈ دیکھ کر دوبارہ کوشش کریں۔",
       working: "براہ کرم انتظار کریں…",
       ownerStats: "اونر کے اعداد",
@@ -3669,6 +3684,9 @@ if ('serviceWorker' in navigator) {
     $("auth-name-label").textContent = x.name;
     $("auth-email-label").textContent = x.email;
     $("auth-password-label").textContent = x.password;
+    $("auth-password-hint").textContent = x.passwordHint;
+    $("auth-password-hint").hidden = mode !== "up";
+    $("auth-eye").setAttribute("aria-label", $("auth-password").type === "password" ? x.showPassword : x.hidePassword);
     $("auth-forgot").textContent = x.forgot;
     $("auth-forgot").hidden = mode !== "in";
     $("auth-name-field").hidden = mode !== "up";
@@ -3731,6 +3749,14 @@ if ('serviceWorker' in navigator) {
   $("auth-close").addEventListener("click", closeAuth);
   $("auth-overlay").addEventListener("click", closeAuth);
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAuth(); });
+  $("auth-eye").addEventListener("click", function () {
+    var input = $("auth-password");
+    var show = input.type === "password";
+    input.type = show ? "text" : "password";
+    this.setAttribute("aria-pressed", show ? "true" : "false");
+    this.setAttribute("aria-label", show ? t().hidePassword : t().showPassword);
+    input.focus();
+  });
   $("auth-tab-in").addEventListener("click", function () { mode = "in"; showMsg(""); render(); });
   $("auth-tab-up").addEventListener("click", function () { mode = "up"; showMsg(""); render(); });
 
@@ -3740,7 +3766,7 @@ if ('serviceWorker' in navigator) {
     var password = $("auth-password").value;
     var name = $("auth-name").value.trim();
     if (!email) { showMsg(t().needEmail, true); return; }
-    if (!password || password.length < 6) { showMsg(t().needPassword, true); return; }
+    if (!password || (mode === "up" && !/^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(password))) { showMsg(t().needPassword, true); return; }
     var submit = $("auth-submit");
     submit.disabled = true;
     showMsg(t().working, false);
