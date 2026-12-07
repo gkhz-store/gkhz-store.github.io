@@ -3527,6 +3527,10 @@ if ('serviceWorker' in navigator) {
   <div id="auth-account" class="auth-account" hidden>
     <strong id="auth-account-name"></strong>
     <span id="auth-account-email" dir="ltr"></span>
+    <div id="auth-owner-stats" hidden style="margin-top:16px;text-align:start">
+      <strong id="auth-owner-title">Owner stats</strong>
+      <p class="auth-msg" id="auth-owner-values">…</p>
+    </div>
     <button type="button" class="btn btn-brand auth-submit" id="auth-signout" style="margin-top:16px">Sign out</button>
   </div>
   <p class="auth-msg" id="auth-msg" role="status" aria-live="polite" hidden></p>
@@ -3571,7 +3575,9 @@ if ('serviceWorker' in navigator) {
       needEmail: "Please write your email first.",
       needPassword: "Password must be at least 6 characters.",
       failed: "Something went wrong. Please check your email and password and try again.",
-      working: "Please wait…"
+      working: "Please wait…",
+      ownerStats: "Owner stats",
+      ownerValues: function (v) { return "Website visitors: " + v.website_visitors + " · App phones: " + v.app_phones + " · Sign-ups: " + v.signups; }
     },
     ur: {
       signIn: "سائن ان", signUp: "سائن اپ", signOut: "سائن آؤٹ",
@@ -3584,7 +3590,9 @@ if ('serviceWorker' in navigator) {
       needEmail: "پہلے اپنی ای میل لکھیں۔",
       needPassword: "پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔",
       failed: "کچھ مسئلہ ہوا۔ ای میل اور پاس ورڈ دیکھ کر دوبارہ کوشش کریں۔",
-      working: "براہ کرم انتظار کریں…"
+      working: "براہ کرم انتظار کریں…",
+      ownerStats: "اونر کے اعداد",
+      ownerValues: function (v) { return "ویب سائٹ وزٹرز: " + v.website_visitors + " · ایپ والے فون: " + v.app_phones + " · سائن اپ: " + v.signups; }
     }
   };
   function t() { return T[lang()]; }
@@ -3675,6 +3683,19 @@ if ('serviceWorker' in navigator) {
       var meta = session.user.user_metadata || {};
       $("auth-account-name").textContent = meta.full_name || meta.name || x.signedIn;
       $("auth-account-email").textContent = session.user.email || "";
+      var isOwner = (session.user.email || "").toLowerCase() === "onlinapps307@gmail.com";
+      $("auth-owner-stats").hidden = !isOwner;
+      $("auth-owner-title").textContent = x.ownerStats;
+      if (isOwner && window.__gkhzStatsToken !== session.access_token) {
+        window.__gkhzStatsToken = session.access_token;
+        fetch(SUPABASE_URL + "/rest/v1/rpc/gkhz_owner_stats", {
+          method: "POST",
+          headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + session.access_token, "Content-Type": "application/json" },
+          body: "{}"
+        }).then(function (r) { return r.json(); }).then(function (v) {
+          if (v && typeof v.website_visitors !== "undefined") $("auth-owner-values").textContent = t().ownerValues(v);
+        }).catch(function () {});
+      }
     } else {
       $("auth-title").textContent = mode === "up" ? x.signUp : x.signIn;
       $("auth-main").hidden = false;
@@ -3757,25 +3778,31 @@ if ('serviceWorker' in navigator) {
     if (token) api("/auth/v1/logout", { token: token, body: {} }).catch(function () {});
   });
 
-  function countAppOpen() {
-    if (!isApp()) return;
+  function getDeviceId() {
+    var deviceId = localStorage.getItem("gkhz-device-id");
+    if (!deviceId) {
+      deviceId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("d-" + Date.now() + "-" + Math.random().toString(16).slice(2));
+      localStorage.setItem("gkhz-device-id", deviceId);
+    }
+    return deviceId;
+  }
+  function countOpen(table, extra) {
     try {
-      if (sessionStorage.getItem("gkhz-app-open-counted") === "1") return;
-      sessionStorage.setItem("gkhz-app-open-counted", "1");
-      var deviceId = localStorage.getItem("gkhz-device-id");
-      if (!deviceId) {
-        deviceId = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ("d-" + Date.now() + "-" + Math.random().toString(16).slice(2));
-        localStorage.setItem("gkhz-device-id", deviceId);
-      }
-      fetch(SUPABASE_URL + "/rest/v1/app_opens", {
+      var key = "gkhz-counted-" + table;
+      if (sessionStorage.getItem(key) === "1") return;
+      sessionStorage.setItem(key, "1");
+      var body = { device_id: getDeviceId() };
+      for (var k in extra) body[k] = extra[k];
+      fetch(SUPABASE_URL + "/rest/v1/" + table, {
         method: "POST",
         headers: { "apikey": SUPABASE_KEY, "Authorization": "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Prefer": "return=minimal" },
-        body: JSON.stringify({ device_id: deviceId, app_version: "1.0.1" })
+        body: JSON.stringify(body)
       }).catch(function () {});
     } catch (e) {}
   }
 
-  countAppOpen();
+  if (isApp()) countOpen("app_opens", { app_version: "1.0.1" });
+  else countOpen("site_visits", { path: location.pathname });
   session = loadSession();
   if (session && isApp()) {
     api("/auth/v1/user", { method: "GET", token: session.access_token })
