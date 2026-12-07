@@ -3501,6 +3501,9 @@ if ('serviceWorker' in navigator) {
   .auth-account { text-align: center; padding: 8px 0 4px; }
   .auth-account strong { display: block; font-size: 1.05rem; overflow-wrap: anywhere; }
   .auth-account span { color: var(--ink-soft); }
+  .auth-menu { margin-top: 16px; text-align: start; border-top: 1px solid var(--line, #e5e0d8); }
+  .auth-menu button, .auth-menu a { display: flex; justify-content: space-between; align-items: center; width: 100%; padding: 14px 4px; background: none; border: 0; border-bottom: 1px solid var(--line, #e5e0d8); color: inherit; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+  .auth-menu button::after, .auth-menu a::after { content: "›"; color: var(--ink-soft); font-size: 1.3rem; }
 </style>
 <div class="auth-overlay" id="auth-overlay" hidden></div>
 <section class="auth-pop" id="auth-pop" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
@@ -3539,6 +3542,14 @@ if ('serviceWorker' in navigator) {
     <strong id="auth-account-name"></strong>
     <span id="auth-account-email" dir="ltr"></span>
     <div id="auth-account-details" style="margin-top:16px;text-align:start"></div>
+    <nav class="auth-menu" aria-label="Account menu">
+      <button type="button" id="auth-menu-info"></button>
+      <button type="button" id="auth-menu-password"></button>
+      <button type="button" id="auth-menu-verification"></button>
+      <a id="auth-menu-orders" href="https://wa.me/923004451380" target="_blank" rel="noopener"></a>
+      <a id="auth-menu-privacy" href="/privacy.html"></a>
+      <button type="button" id="auth-menu-download"></button>
+    </nav>
     <div id="auth-owner-stats" hidden style="margin-top:16px;text-align:start">
       <strong id="auth-owner-title">Owner stats</strong>
       <p class="auth-msg" id="auth-owner-values">…</p>
@@ -3590,6 +3601,7 @@ if ('serviceWorker' in navigator) {
       showPassword: "Show password", hidePassword: "Hide password",
       failed: "Something went wrong. Please check your email and password and try again.",
       working: "Please wait…",
+      menuInfo: "Account information", menuPassword: "Password", menuVerification: "Verification", menuOrders: "Orders on WhatsApp", menuPrivacy: "Settings and privacy", menuDownload: "Download your data",
       detailsTitle: "Account details", detailName: "Name", detailEmail: "Email", detailStatus: "Account status", detailConfirmed: "Email confirmed", detailPending: "Email confirmation pending", detailSince: "Member since", detailLastLogin: "Last sign in", detailOrders: "Orders are placed on WhatsApp. Your account details are shown here after sign in.",
       ownerStats: "Owner stats",
       ownerValues: function (v) { return "Website visitors: " + v.website_visitors + " · App phones: " + v.app_phones + " · Sign-ups: " + v.signups; }
@@ -3608,6 +3620,7 @@ if ('serviceWorker' in navigator) {
       showPassword: "پاس ورڈ دکھائیں", hidePassword: "پاس ورڈ چھپائیں",
       failed: "کچھ مسئلہ ہوا۔ ای میل اور پاس ورڈ دیکھ کر دوبارہ کوشش کریں۔",
       working: "براہ کرم انتظار کریں…",
+      menuInfo: "اکاؤنٹ کی معلومات", menuPassword: "پاس ورڈ", menuVerification: "تصدیق", menuOrders: "واٹس ایپ پر آرڈر", menuPrivacy: "ترتیبات اور رازداری", menuDownload: "اپنا ڈیٹا ڈاؤن لوڈ کریں",
       detailsTitle: "اکاؤنٹ کی تفصیل", detailName: "نام", detailEmail: "ای میل", detailStatus: "اکاؤنٹ کی حالت", detailConfirmed: "ای میل کی تصدیق ہو گئی", detailPending: "ای میل کی تصدیق باقی ہے", detailSince: "ممبر بنے", detailLastLogin: "آخری سائن ان", detailOrders: "آرڈر واٹس ایپ پر ہوتا ہے۔ سائن ان کے بعد آپ کے اکاؤنٹ کی تفصیل یہاں نظر آئے گی۔",
       ownerStats: "اونر کے اعداد",
       ownerValues: function (v) { return "ویب سائٹ وزٹرز: " + v.website_visitors + " · ایپ والے فون: " + v.app_phones + " · سائن اپ: " + v.signups; }
@@ -3696,6 +3709,12 @@ if ('serviceWorker' in navigator) {
     $("auth-password").setAttribute("autocomplete", mode === "up" ? "new-password" : "current-password");
     $("auth-submit").textContent = mode === "up" ? x.signUp : x.signIn;
     $("auth-signout").textContent = x.signOut;
+    $("auth-menu-info").textContent = x.menuInfo;
+    $("auth-menu-password").textContent = x.menuPassword;
+    $("auth-menu-verification").textContent = x.menuVerification;
+    $("auth-menu-orders").textContent = x.menuOrders;
+    $("auth-menu-privacy").textContent = x.menuPrivacy;
+    $("auth-menu-download").textContent = x.menuDownload;
 
     if (session && session.user) {
       $("auth-title").textContent = x.account;
@@ -3815,7 +3834,28 @@ if ('serviceWorker' in navigator) {
       .catch(function () { showMsg(t().reset, false); });
   });
 
-  $("auth-signout").addEventListener("click", function () {
+    $("auth-menu-info").addEventListener("click", function () { $("auth-account-details").scrollIntoView({ behavior: "smooth", block: "start" }); });
+  $("auth-menu-verification").addEventListener("click", function () {
+    if (!session || !session.user) return;
+    showMsg((session.user.email_confirmed_at || session.user.confirmed_at) ? t().detailConfirmed : t().detailPending);
+  });
+  $("auth-menu-password").addEventListener("click", function () {
+    if (!session || !session.user || !session.user.email) return;
+    showMsg(t().working);
+    api("/auth/v1/recover", { body: { email: session.user.email } }).then(function () { showMsg(t().reset); }).catch(function (e) { showMsg(e.message || t().failed, true); });
+  });
+  $("auth-menu-download").addEventListener("click", function () {
+    if (!session || !session.user) return;
+    var meta = session.user.user_metadata || {};
+    var data = { name: meta.full_name || meta.name || "", email: session.user.email || "", email_confirmed: !!(session.user.email_confirmed_at || session.user.confirmed_at), member_since: session.user.created_at || "", last_sign_in: session.user.last_sign_in_at || "" };
+    var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "gkhz-account-data.json";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
+  });
+$("auth-signout").addEventListener("click", function () {
     var token = session && session.access_token;
     clearSession();
     render();
