@@ -2759,9 +2759,9 @@
 
         /* ----- branding kit: anchor nav, coming-soon, offers, newsletter ----- */
         var SOON = {
-          login: { en: ["Account login", "Account login is coming soon. For now, just order on WhatsApp or call — no account is needed."], ur: ["اکاؤنٹ لاگ ان", "اکاؤنٹ لاگ ان جلد آ رہا ہے۔ فی الحال واٹس ایپ یا کال پر آرڈر کریں — اکاؤنٹ کی ضرورت نہیں۔"] },
+          login: { en: ["Account login", "Sign up and sign in are available in the GKHZ app. On the website, just order on WhatsApp or call — no account is needed."], ur: ["اکاؤنٹ لاگ ان", "سائن اپ اور سائن ان GKHZ ایپ میں ہیں۔ ویب سائٹ پر واٹس ایپ یا کال پر آرڈر کریں — اکاؤنٹ کی ضرورت نہیں۔"] },
           wishlist: { en: ["Wishlist", "Wishlist is coming soon — tap the heart again later to save items you like."], ur: ["پسندیدہ", "پسندیدہ فہرست جلد آ رہی ہے — پسندیدہ سامان بعد میں محفوظ کر سکیں گے۔"] },
-          account: { en: ["My Account", "Accounts are coming soon. For now, just order on WhatsApp or call — no account is needed."], ur: ["میرا اکاؤنٹ", "اکاؤنٹ جلد آ رہا ہے۔ فی الحال واٹس ایپ یا کال پر آرڈر کریں — اکاؤنٹ کی ضرورت نہیں۔"] }
+          account: { en: ["My Account", "Customer accounts are available in the GKHZ app. On the website, just order on WhatsApp or call — no account is needed."], ur: ["میرا اکاؤنٹ", "کسٹمر اکاؤنٹ GKHZ ایپ میں ہے۔ ویب سائٹ پر واٹس ایپ یا کال پر آرڈر کریں — اکاؤنٹ کی ضرورت نہیں۔"] }
         };
         function showSoon(key) {
           var s = SOON[key] || SOON.login;
@@ -3473,6 +3473,298 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('sw.js').catch(function () {});
   });
 }
+</script>
+
+<!-- ======= Customer sign up / sign in (app only) ======= -->
+<style>
+  .auth-overlay { position: fixed; inset: 0; z-index: 120; background: rgba(15,18,25,.6); }
+  .auth-pop { position: fixed; z-index: 121; left: 50%; top: 50%; transform: translate(-50%,-50%); width: min(430px, calc(100% - 28px)); max-height: calc(100dvh - 28px); overflow-y: auto; background: var(--card); color: var(--ink); border-radius: 16px; box-shadow: var(--shadow-lg); padding: 22px; }
+  .auth-pop h2 { margin: 0 34px 6px 0; font-size: 1.3rem; }
+  html[dir="rtl"] .auth-pop h2 { margin: 0 0 6px 34px; }
+  .auth-note { margin: 0 0 16px; color: var(--ink-soft); font-size: .94rem; }
+  .auth-close { position: absolute; top: 12px; inset-inline-end: 12px; border: 0; background: transparent; color: var(--ink); font-size: 1.25rem; cursor: pointer; width: 38px; height: 38px; border-radius: 999px; }
+  .auth-tabs { display: flex; gap: 6px; background: var(--brand-tint); padding: 5px; border-radius: 999px; margin-bottom: 16px; }
+  .auth-tabs button { flex: 1; border: 0; border-radius: 999px; padding: 9px 10px; cursor: pointer; background: transparent; color: var(--ink); font-weight: 800; }
+  .auth-tabs button[aria-selected="true"] { background: var(--highlight); color: #2e1c11; }
+  .auth-field { display: block; margin-bottom: 12px; font-weight: 700; }
+  .auth-field input { display: block; width: 100%; margin-top: 5px; min-height: 48px; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; font: inherit; background: var(--bg); color: var(--ink); }
+  .auth-field input:focus { outline: 3px solid var(--highlight); outline-offset: 1px; }
+  .auth-submit { width: 100%; margin-top: 4px; }
+  .auth-link { display: block; margin: 12px auto 0; border: 0; background: transparent; color: var(--brand-deep); cursor: pointer; font-weight: 700; text-decoration: underline; }
+  .auth-msg { margin: 14px 0 0; padding: 11px 12px; border-radius: 10px; background: var(--brand-tint); color: var(--ink); font-size: .94rem; }
+  .auth-msg.error { background: #f8d7d0; color: #6d1d12; }
+  .auth-account { text-align: center; padding: 8px 0 4px; }
+  .auth-account strong { display: block; font-size: 1.05rem; overflow-wrap: anywhere; }
+  .auth-account span { color: var(--ink-soft); }
+</style>
+<div class="auth-overlay" id="auth-overlay" hidden></div>
+<section class="auth-pop" id="auth-pop" role="dialog" aria-modal="true" aria-labelledby="auth-title" hidden>
+  <button type="button" class="auth-close" id="auth-close" aria-label="Close">✕</button>
+  <h2 id="auth-title">Sign in</h2>
+  <p class="auth-note" id="auth-note"></p>
+  <div id="auth-main">
+    <div class="auth-tabs" role="tablist" aria-label="Account">
+      <button type="button" id="auth-tab-in" role="tab" aria-selected="true">Sign in</button>
+      <button type="button" id="auth-tab-up" role="tab" aria-selected="false">Sign up</button>
+    </div>
+    <form id="auth-form" novalidate>
+      <label class="auth-field" id="auth-name-field" hidden>
+        <span id="auth-name-label">Your name</span>
+        <input id="auth-name" type="text" autocomplete="name" />
+      </label>
+      <label class="auth-field">
+        <span id="auth-email-label">Email</span>
+        <input id="auth-email" type="email" autocomplete="email" required dir="ltr" />
+      </label>
+      <label class="auth-field">
+        <span id="auth-password-label">Password</span>
+        <input id="auth-password" type="password" autocomplete="current-password" required minlength="6" dir="ltr" />
+      </label>
+      <button type="submit" class="btn btn-brand auth-submit" id="auth-submit">Sign in</button>
+      <button type="button" class="auth-link" id="auth-forgot">Forgot password?</button>
+    </form>
+  </div>
+  <div id="auth-account" class="auth-account" hidden>
+    <strong id="auth-account-name"></strong>
+    <span id="auth-account-email" dir="ltr"></span>
+    <button type="button" class="btn btn-brand auth-submit" id="auth-signout" style="margin-top:16px">Sign out</button>
+  </div>
+  <p class="auth-msg" id="auth-msg" role="status" aria-live="polite" hidden></p>
+</section>
+<script>
+(function () {
+  "use strict";
+  var SUPABASE_URL = "https://amcqrbkulqciuontxboo.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_V8zVrxxSoKWuhJJA2wwxfw_L-LPOEqU";
+  var SESSION_KEY = "gkhz-auth-session";
+  var mode = "in";
+  var session = null;
+
+  function isApp() {
+    try {
+      if (localStorage.getItem("gkhz-app-mode") === "1") return true;
+    } catch (e) {}
+    var standalone = false;
+    try {
+      standalone = window.matchMedia("(display-mode: standalone)").matches ||
+        window.matchMedia("(display-mode: fullscreen)").matches ||
+        window.matchMedia("(display-mode: minimal-ui)").matches;
+    } catch (e) {}
+    var app = standalone || window.navigator.standalone === true ||
+      (document.referrer || "").indexOf("android-app://io.github.gkhz_store.twa") === 0;
+    if (app) {
+      try { localStorage.setItem("gkhz-app-mode", "1"); } catch (e) {}
+    }
+    return app;
+  }
+
+  function lang() { return document.documentElement.lang === "en" ? "en" : "ur"; }
+  var T = {
+    en: {
+      signIn: "Sign in", signUp: "Sign up", signOut: "Sign out",
+      note: "For app customers. Sign up is optional — you can order on WhatsApp without an account.",
+      name: "Your name", email: "Email", password: "Password", forgot: "Forgot password?",
+      account: "My account", signedIn: "You are signed in.",
+      confirm: "Account created. Please check your email and tap the confirmation link, then sign in here.",
+      welcome: "Welcome! You are signed in.",
+      reset: "If this email has an account, a password reset link has been sent to it.",
+      needEmail: "Please write your email first.",
+      needPassword: "Password must be at least 6 characters.",
+      failed: "Something went wrong. Please check your email and password and try again.",
+      working: "Please wait…"
+    },
+    ur: {
+      signIn: "سائن ان", signUp: "سائن اپ", signOut: "سائن آؤٹ",
+      note: "ایپ کے کسٹمرز کے لیے۔ سائن اپ اختیاری ہے — بغیر اکاؤنٹ کے بھی واٹس ایپ پر آرڈر کر سکتے ہیں۔",
+      name: "آپ کا نام", email: "ای میل", password: "پاس ورڈ", forgot: "پاس ورڈ بھول گئے؟",
+      account: "میرا اکاؤنٹ", signedIn: "آپ سائن ان ہیں۔",
+      confirm: "اکاؤنٹ بن گیا ہے۔ اپنی ای میل کھول کر تصدیقی لنک دبائیں، پھر یہاں سائن ان کریں۔",
+      welcome: "خوش آمدید! آپ سائن ان ہو گئے ہیں۔",
+      reset: "اگر اس ای میل کا اکاؤنٹ ہے تو پاس ورڈ بدلنے کا لنک بھیج دیا گیا ہے۔",
+      needEmail: "پہلے اپنی ای میل لکھیں۔",
+      needPassword: "پاس ورڈ کم از کم 6 حروف کا ہونا چاہیے۔",
+      failed: "کچھ مسئلہ ہوا۔ ای میل اور پاس ورڈ دیکھ کر دوبارہ کوشش کریں۔",
+      working: "براہ کرم انتظار کریں…"
+    }
+  };
+  function t() { return T[lang()]; }
+  function $(id) { return document.getElementById(id); }
+
+  function saveSession(data) {
+    if (!data || !data.access_token) return false;
+    session = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token || "",
+      expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (data.expires_in || 3600)),
+      user: data.user || null
+    };
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (e) {}
+    return true;
+  }
+  function loadSession() {
+    try {
+      var raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      var s = JSON.parse(raw);
+      if (!s.access_token || (s.expires_at && s.expires_at < Math.floor(Date.now() / 1000))) return null;
+      return s;
+    } catch (e) { return null; }
+  }
+  function clearSession() {
+    session = null;
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+
+  function api(path, options) {
+    options = options || {};
+    var headers = { "apikey": SUPABASE_KEY, "Content-Type": "application/json" };
+    if (options.token) headers["Authorization"] = "Bearer " + options.token;
+    return fetch(SUPABASE_URL + path, {
+      method: options.method || "POST",
+      headers: headers,
+      body: options.body ? JSON.stringify(options.body) : undefined
+    }).then(function (res) {
+      return res.text().then(function (text) {
+        var data = {};
+        try { data = text ? JSON.parse(text) : {}; } catch (e) {}
+        if (!res.ok) {
+          var msg = data.msg || data.message || data.error_description || data.error || t().failed;
+          throw new Error(msg);
+        }
+        return data;
+      });
+    });
+  }
+
+  function showMsg(text, isError) {
+    var m = $("auth-msg");
+    m.textContent = text || "";
+    m.className = "auth-msg" + (isError ? " error" : "");
+    m.hidden = !text;
+  }
+
+  function updateButtons() {
+    var label = session && session.user ? (t().account) : null;
+    var btns = document.querySelectorAll(".login-btn span, [data-soon='account'] span");
+    for (var i = 0; i < btns.length; i++) {
+      if (label) btns[i].textContent = label;
+    }
+  }
+
+  function render() {
+    var x = t();
+    $("auth-note").textContent = x.note;
+    $("auth-tab-in").textContent = x.signIn;
+    $("auth-tab-up").textContent = x.signUp;
+    $("auth-tab-in").setAttribute("aria-selected", mode === "in" ? "true" : "false");
+    $("auth-tab-up").setAttribute("aria-selected", mode === "up" ? "true" : "false");
+    $("auth-name-label").textContent = x.name;
+    $("auth-email-label").textContent = x.email;
+    $("auth-password-label").textContent = x.password;
+    $("auth-forgot").textContent = x.forgot;
+    $("auth-forgot").hidden = mode !== "in";
+    $("auth-name-field").hidden = mode !== "up";
+    $("auth-password").setAttribute("autocomplete", mode === "up" ? "new-password" : "current-password");
+    $("auth-submit").textContent = mode === "up" ? x.signUp : x.signIn;
+    $("auth-signout").textContent = x.signOut;
+
+    if (session && session.user) {
+      $("auth-title").textContent = x.account;
+      $("auth-main").hidden = true;
+      $("auth-account").hidden = false;
+      var meta = session.user.user_metadata || {};
+      $("auth-account-name").textContent = meta.full_name || meta.name || x.signedIn;
+      $("auth-account-email").textContent = session.user.email || "";
+    } else {
+      $("auth-title").textContent = mode === "up" ? x.signUp : x.signIn;
+      $("auth-main").hidden = false;
+      $("auth-account").hidden = true;
+    }
+    updateButtons();
+  }
+
+  function openAuth() {
+    showMsg("");
+    render();
+    $("auth-overlay").hidden = false;
+    $("auth-pop").hidden = false;
+    var target = session ? $("auth-signout") : $("auth-email");
+    if (target) target.focus();
+  }
+  function closeAuth() {
+    $("auth-overlay").hidden = true;
+    $("auth-pop").hidden = true;
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest("[data-soon='login'], [data-soon='account']") : null;
+    if (!btn || !isApp()) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
+    var menu = $("mobile-menu");
+    if (menu) { menu.classList.remove("open"); menu.hidden = true; }
+    openAuth();
+  }, true);
+
+  $("auth-close").addEventListener("click", closeAuth);
+  $("auth-overlay").addEventListener("click", closeAuth);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeAuth(); });
+  $("auth-tab-in").addEventListener("click", function () { mode = "in"; showMsg(""); render(); });
+  $("auth-tab-up").addEventListener("click", function () { mode = "up"; showMsg(""); render(); });
+
+  $("auth-form").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var email = $("auth-email").value.trim();
+    var password = $("auth-password").value;
+    var name = $("auth-name").value.trim();
+    if (!email) { showMsg(t().needEmail, true); return; }
+    if (!password || password.length < 6) { showMsg(t().needPassword, true); return; }
+    var submit = $("auth-submit");
+    submit.disabled = true;
+    showMsg(t().working, false);
+    var request = mode === "up"
+      ? api("/auth/v1/signup", { body: { email: email, password: password, data: { full_name: name } } })
+      : api("/auth/v1/token?grant_type=password", { body: { email: email, password: password } });
+    request.then(function (data) {
+      if (saveSession(data)) {
+        showMsg(t().welcome, false);
+        render();
+      } else {
+        mode = "in";
+        render();
+        showMsg(t().confirm, false);
+      }
+    }).catch(function (err) {
+      showMsg(err && err.message ? err.message : t().failed, true);
+    }).then(function () { submit.disabled = false; });
+  });
+
+  $("auth-forgot").addEventListener("click", function () {
+    var email = $("auth-email").value.trim();
+    if (!email) { showMsg(t().needEmail, true); return; }
+    showMsg(t().working, false);
+    api("/auth/v1/recover", { body: { email: email, redirect_to: "https://gkhz-store.github.io/" } })
+      .then(function () { showMsg(t().reset, false); })
+      .catch(function () { showMsg(t().reset, false); });
+  });
+
+  $("auth-signout").addEventListener("click", function () {
+    var token = session && session.access_token;
+    clearSession();
+    render();
+    showMsg("", false);
+    if (token) api("/auth/v1/logout", { token: token, body: {} }).catch(function () {});
+  });
+
+  session = loadSession();
+  if (session && isApp()) {
+    api("/auth/v1/user", { method: "GET", token: session.access_token })
+      .then(function (user) { session.user = user; saveSession(session); render(); })
+      .catch(function () { clearSession(); render(); });
+  }
+  render();
+})();
 </script>
 
 </body>
