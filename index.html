@@ -971,6 +971,13 @@
     .bottom-nav svg { width: 24px; height: 24px; }
     .bottom-nav .active { color: #8a5a00; }
   }
+
+  html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+  .wrap { width: 100%; box-sizing: border-box; }
+  @media (max-width: 860px) {
+    .head-cats, .main-nav { display: none !important; }
+    .shop-head .wrap, main .wrap { max-width: none; }
+  }
 </style>
   </head>
   <body>
