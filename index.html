@@ -978,6 +978,17 @@
     .head-cats, .main-nav { display: none !important; }
     .shop-head .wrap, main .wrap { max-width: none; }
   }
+
+  @media (max-width: 860px) {
+    .head-main { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "brand cart" "search search"; align-items: center; gap: 10px; padding: 12px 0; }
+    .hamburger { display: none !important; }
+    .brand { grid-area: brand; font-size: 1.45rem; }
+    .brand-logo { height: 72px; width: auto; }
+    .brand-tagline { display: none; }
+    .searchbar { grid-area: search; width: 100%; border-radius: 999px; min-height: 52px; box-shadow: 0 4px 14px rgba(0,0,0,.22); }
+    .searchbar button { border-radius: 999px; margin: 4px; }
+    .head-actions { grid-area: cart; margin: 0; }
+  }
 </style>
   </head>
   <body>
