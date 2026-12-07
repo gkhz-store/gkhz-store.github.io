@@ -956,6 +956,21 @@
     .brand { flex-wrap: wrap; }
     .brand-mark { font-size:.72rem; font-weight:800; letter-spacing:.04em; display:inline-flex; align-items:center; justify-content:center; }
     .brand-tagline { display:block; flex-basis:100%; font-size:.68rem; line-height:1.2; font-weight:600; opacity:.82; margin-top:2px; }
+
+  /* Daraz-model layout: shortcut circles + bottom app navigation (GKHZ colours) */
+  .shortcut-row { display: flex; gap: 14px; overflow-x: auto; padding: 16px 4px 6px; scrollbar-width: none; }
+  .shortcut-row::-webkit-scrollbar { display: none; }
+  .shortcut { flex: 0 0 auto; width: 72px; text-align: center; color: inherit; text-decoration: none; background: none; border: 0; font: inherit; cursor: pointer; }
+  .shortcut .sc-icon { display: grid; place-items: center; width: 56px; height: 56px; margin: 0 auto 6px; border-radius: 50%; background: linear-gradient(145deg, #fff7e0, #f3d27a); border: 2px solid #c9972f; color: #4a2c05; font-size: 1.35rem; font-weight: 800; }
+  .shortcut span:last-child { display: block; font-size: .78rem; font-weight: 700; line-height: 1.15; }
+  .bottom-nav { display: none; }
+  @media (max-width: 860px) {
+    body { padding-bottom: 72px; }
+    .bottom-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 1200; display: grid; grid-template-columns: repeat(4, 1fr); background: #fffaf0; border-top: 2px solid #c9972f; box-shadow: 0 -4px 18px rgba(60,35,0,.18); padding-bottom: env(safe-area-inset-bottom); }
+    .bottom-nav a, .bottom-nav button { display: grid; place-items: center; gap: 2px; padding: 8px 2px 7px; color: #5a4632; text-decoration: none; background: none; border: 0; font: inherit; font-size: .74rem; font-weight: 700; cursor: pointer; }
+    .bottom-nav svg { width: 24px; height: 24px; }
+    .bottom-nav .active { color: #8a5a00; }
+  }
 </style>
   </head>
   <body>
@@ -1117,6 +1132,14 @@
               <div class="slider-dots" id="slider-dots" role="tablist" aria-label="Banners"></div>
             </div>
 
+            <nav class="shortcut-row" aria-label="Shortcuts">
+              <a class="shortcut" href="#offers" data-anchor="offers"><span class="sc-icon">%</span><span data-en="Offers" data-ur="آفرز">آفرز</span></a>
+              <a class="shortcut" href="#categories" data-anchor="categories"><span class="sc-icon">▦</span><span data-en="Categories" data-ur="کیٹیگریز">کیٹیگریز</span></a>
+              <a class="shortcut" href="#winter" data-anchor="winter"><span class="sc-icon">❄</span><span data-en="Winter" data-ur="سردی">سردی</span></a>
+              <a class="shortcut" href="#suits" data-anchor="suits"><span class="sc-icon">✦</span><span data-en="Suits" data-ur="سوٹ">سوٹ</span></a>
+              <a class="shortcut" href="#cosmetics" data-anchor="cosmetics"><span class="sc-icon">♡</span><span data-en="Beauty" data-ur="بیوٹی">بیوٹی</span></a>
+              <button type="button" class="shortcut login-btn" data-soon="login"><span class="sc-icon">◉</span><span data-en="Account" data-ur="اکاؤنٹ">اکاؤنٹ</span></button>
+            </nav>
             <!-- ======= (4) Trust strip ======= -->
             <div class="trust">
               <div class="trust-item">
@@ -3898,5 +3921,12 @@ $("auth-signout").addEventListener("click", function () {
 })();
 </script>
 
+  <nav class="bottom-nav" aria-label="App">
+    <a href="#top" data-anchor="top" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1Z"/></svg><span data-en="Home" data-ur="ہوم">ہوم</span></a>
+    <a href="#categories" data-anchor="categories"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-en="Categories" data-ur="کیٹیگریز">کیٹیگریز</span></a>
+    <button type="button" id="bottom-cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg><span data-en="Cart" data-ur="کارٹ">کارٹ</span></button>
+    <button type="button" class="login-btn" data-soon="login"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg><span data-en="Account" data-ur="اکاؤنٹ">اکاؤنٹ</span></button>
+  </nav>
+<script>document.getElementById("bottom-cart").addEventListener("click",function(){document.getElementById("cart-open").click();});</script>
 </body>
 </html>
