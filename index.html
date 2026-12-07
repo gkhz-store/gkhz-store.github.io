@@ -3584,8 +3584,8 @@ if ('serviceWorker' in navigator) {
       welcome: "Welcome! You are signed in.",
       reset: "If this email has an account, a password reset link has been sent to it.",
       needEmail: "Please write your email first.",
-      needPassword: "Password must be at least 8 characters, with a letter, a number and a special character.",
-      passwordHint: "At least 8 characters — include a letter, a number and a special character (like ! @ # $).",
+      needPassword: "Password must be at least 8 characters, with a small letter, a capital letter, a number and a special character.",
+      passwordHint: "At least 8 characters — include a small letter, a capital letter, a number and a special character (like ! @ # $).",
       showPassword: "Show password", hidePassword: "Hide password",
       failed: "Something went wrong. Please check your email and password and try again.",
       working: "Please wait…",
@@ -3601,8 +3601,8 @@ if ('serviceWorker' in navigator) {
       welcome: "خوش آمدید! آپ سائن ان ہو گئے ہیں۔",
       reset: "اگر اس ای میل کا اکاؤنٹ ہے تو پاس ورڈ بدلنے کا لنک بھیج دیا گیا ہے۔",
       needEmail: "پہلے اپنی ای میل لکھیں۔",
-      needPassword: "پاس ورڈ کم از کم 8 حروف کا ہو، اس میں ایک حرف، ایک نمبر اور ایک خاص نشان ضرور ہو۔",
-      passwordHint: "کم از کم 8 حروف — ایک حرف، ایک نمبر اور ایک خاص نشان (جیسے ! @ # $) ضرور شامل کریں۔",
+      needPassword: "پاس ورڈ کم از کم 8 حروف کا ہو، اس میں ایک چھوٹا حرف، ایک بڑا حرف، ایک نمبر اور ایک خاص نشان ضرور ہو۔",
+      passwordHint: "کم از کم 8 حروف — ایک چھوٹا حرف، ایک بڑا حرف، ایک نمبر اور ایک خاص نشان (جیسے ! @ # $) ضرور شامل کریں۔",
       showPassword: "پاس ورڈ دکھائیں", hidePassword: "پاس ورڈ چھپائیں",
       failed: "کچھ مسئلہ ہوا۔ ای میل اور پاس ورڈ دیکھ کر دوبارہ کوشش کریں۔",
       working: "براہ کرم انتظار کریں…",
@@ -3766,7 +3766,7 @@ if ('serviceWorker' in navigator) {
     var password = $("auth-password").value;
     var name = $("auth-name").value.trim();
     if (!email) { showMsg(t().needEmail, true); return; }
-    if (!password || (mode === "up" && !/^(?=.*[A-Za-z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(password))) { showMsg(t().needPassword, true); return; }
+    if (!password || (mode === "up" && !/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{8,}$/.test(password))) { showMsg(t().needPassword, true); return; }
     var submit = $("auth-submit");
     submit.disabled = true;
     showMsg(t().working, false);
