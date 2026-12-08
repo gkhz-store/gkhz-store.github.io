@@ -1,6 +1,6 @@
 /* GKHZ service worker — v1. Caches the app shell and product images so the
    shop opens fast and works offline-ish; pages always try the network first. */
-var CACHE = 'gkhz-v1';
+var CACHE = 'gkhz-v2';
 var SHELL = [
   '/',
  '/index.html',
