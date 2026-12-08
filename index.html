@@ -3999,6 +3999,12 @@ $("auth-signout").addEventListener("click", function () {
   </nav>
 <script>document.getElementById("bottom-cart").addEventListener("click",function(){document.getElementById("cart-open").click();});</script>
 <script>/* trendHandler */document.addEventListener('click',function(e){var b=e.target.closest('[data-trend]');if(!b)return;var i=document.getElementById('search-input');var f=document.getElementById('search-form');if(i&&f){i.value=b.getAttribute('data-trend');f.dispatchEvent(new Event('submit',{cancelable:true}));}});</script>
+<section id="install-now-app" style="text-align:center;padding:28px 16px;background:#2e1c11;color:#fff">
+  <h2 style="margin:0 0 8px">Install Now Application</h2>
+  <p style="margin:0 0 14px">GKHZ App — Ghar Ki Har Zaroorat (Android)</p>
+  <a href="apps/GKHZ.apk" download style="display:inline-block;background:#c9a227;color:#2e1c11;font-weight:800;font-size:1.1rem;text-decoration:none;padding:14px 28px;border-radius:999px">Install Now</a>
+  <p style="margin:12px 0 0"><small>App link: https://gkhz-store.github.io/apps/GKHZ.apk</small></p>
+</section>
 <div id="install-app-bar" style="position:fixed;left:10px;right:10px;bottom:76px;z-index:999;background:#2e1c11;color:#fff;border:2px solid #c9a227;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)">
   <img src="assets/icon-192.png" alt="" width="42" height="42" style="border-radius:10px">
   <div style="flex:1;line-height:1.25"><strong>GKHZ App</strong><br><small>Install app — Ghar Ki Har Zaroorat</small></div>
@@ -4006,6 +4012,5 @@ $("auth-signout").addEventListener("click", function () {
   <button type="button" id="install-app-close" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer">×</button>
 </div>
 <script>(function(){var bar=document.getElementById('install-app-bar');try{if(localStorage.getItem('gkhz-install-closed'))bar.style.display='none';}catch(e){}var c=document.getElementById('install-app-close');if(c)c.addEventListener('click',function(){bar.style.display='none';try{localStorage.setItem('gkhz-install-closed','1');}catch(e){}});if(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)bar.style.display='none';})();</script>
-<div id="footer-app-download" style="text-align:center;padding:18px;background:#2e1c11;color:#fff"><strong>GKHZ App (Android)</strong> — <a href="apps/GKHZ.apk" download style="color:#c9a227;font-weight:800">Download / Install App</a><br><small>Version 1.0.1 · about 3 MB · iPhone: website ko Add to Home Screen karein</small></div>
 </body>
 </html>
