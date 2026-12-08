@@ -1028,7 +1028,7 @@
           </a>
 
           <form class="searchbar" id="search-form" role="search">
-            <input type="search" id="search-input" autocomplete="off"
+            <input type="search" id="search-input" list="search-suggestions" autocomplete="off"
               data-en-ph="Search in General Store…" data-ur-ph="جنرل اسٹور میں تلاش کریں…"
               placeholder="جنرل اسٹور میں تلاش کریں…" aria-label="Search items" />
             <button type="submit" aria-label="Search">
@@ -1036,6 +1036,7 @@
               <span data-en="Search" data-ur="تلاش کریں">تلاش کریں</span>
             </button>
           </form>
+          <datalist id="search-suggestions"></datalist>
 
           <div class="head-actions">
             <button type="button" class="btn login-btn" data-soon="login">
@@ -1680,7 +1681,7 @@
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18.5" r="1.8"/><circle cx="17" cy="18.5" r="1.8"/></svg>
                   <div>
                     <strong data-en="Delivery &amp; payment" data-ur="ڈیلیوری اور ادائیگی">ڈیلیوری اور ادائیگی</strong>
-                    <span data-en="Order on WhatsApp or call — we pack it and keep it ready at the store. Pay cash on delivery or pickup; nothing to pay in advance." data-ur="واٹس ایپ یا کال پر آرڈر کریں — ہم سامان پیک کر کے دکان پر تیار رکھتے ہیں۔ ادائیگی کیش آن ڈیلیوری یا پک اپ پر، پہلے سے کچھ نہیں دینا۔">واٹس ایپ یا کال پر آرڈر کریں — ہم سامان پیک کر کے دکان پر تیار رکھتے ہیں۔ ادائیگی کیش آن ڈیلیوری یا پک اپ پر، پہلے سے کچھ نہیں دینا۔</span>
+                    <span data-en="Lahore delivery available; for other cities ask on WhatsApp. Delivery time and charges are confirmed before dispatch. Wrong or faulty item: replacement or refund as agreed on WhatsApp. Pay cash on delivery or pickup." data-ur="لاہور میں ڈیلیوری دستیاب ہے؛ دوسرے شہروں کے لیے واٹس ایپ پر پوچھیں۔ ڈیلیوری کا وقت اور چارجز بھیجنے سے پہلے بتا دیے جاتے ہیں۔ غلط یا خراب سامان: واٹس ایپ پر طے کے مطابق تبدیلی یا رقم واپسی۔ ادائیگی کیش آن ڈیلیوری یا پک اپ پر۔">لاہور میں ڈیلیوری دستیاب ہے؛ دوسرے شہروں کے لیے واٹس ایپ پر پوچھیں۔ ڈیلیوری کا وقت اور چارجز بھیجنے سے پہلے بتا دیے جاتے ہیں۔ غلط یا خراب سامان: واٹس ایپ پر طے کے مطابق تبدیلی یا رقم واپسی۔ ادائیگی کیش آن ڈیلیوری یا پک اپ پر۔</span>
                   </div>
                 </div>
               </div>
@@ -1731,6 +1732,14 @@
                   <tr>
                     <th data-en="Payment" data-ur="ادائیگی">ادائیگی</th>
                     <td data-en="Cash on delivery / pickup — JazzCash &amp; Easypaisa also listed below" data-ur="کیش آن ڈیلیوری / پک اپ — جاز کیش اور ایزی پیسہ بھی نیچے درج ہیں">کیش آن ڈیلیوری / پک اپ — جاز کیش اور ایزی پیسہ بھی نیچے درج ہیں</td>
+                  </tr>
+                  <tr>
+                    <th data-en="Delivery" data-ur="ڈیلیوری">ڈیلیوری</th>
+                    <td data-en="Lahore delivery; other cities on WhatsApp. Time and charges confirmed before dispatch." data-ur="لاہور میں ڈیلیوری؛ دوسرے شہر واٹس ایپ پر۔ وقت اور چارجز بھیجنے سے پہلے بتا دیے جاتے ہیں۔">لاہور میں ڈیلیوری؛ دوسرے شہر واٹس ایپ پر۔ وقت اور چارجز بھیجنے سے پہلے بتا دیے جاتے ہیں۔</td>
+                  </tr>
+                  <tr>
+                    <th data-en="Returns" data-ur="واپسی">واپسی</th>
+                    <td data-en="Wrong or faulty item: replacement or refund as agreed on WhatsApp." data-ur="غلط یا خراب سامان: واٹس ایپ پر طے کے مطابق تبدیلی یا رقم واپسی۔">غلط یا خراب سامان: واٹس ایپ پر طے کے مطابق تبدیلی یا رقم واپسی۔</td>
                   </tr>
                   <tr>
                     <th data-en="How to order" data-ur="آرڈر کا طریقہ">آرڈر کا طریقہ</th>
@@ -2068,7 +2077,8 @@
           { id: "silk",       en: "Silk Collection", ur: "سلک کلیکشن",       icon: "silk" },
           { id: "suits",      en: "Stitched Suits",  ur: "سلے ہوئے سوٹ",      icon: "silk" },
           { id: "unstitched", en: "Unstitched Suits", ur: "ان سٹچڈ سوٹ", icon: "silk" },
-          { id: "mobile",     en: "Mobile Accessories", ur: "موبائل لوازمات", icon: "stationery" }
+          { id: "mobile",     en: "Mobile Accessories", ur: "موبائل لوازمات", icon: "stationery" },
+          { id: "ladies",     en: "Ladies Essentials", ur: "خواتین کا سامان", icon: "silk" }
         ];
 
         /* Anjeer (was Price RS 3000/kg, -15% off, now Price RS 2550/kg), Akhrot (was Price RS 2000/kg, -25% off, now Price RS 1500/kg) and
@@ -2387,6 +2397,18 @@
           { id: "kolo-k262-lightning", cat: "mobile", en: "KOLO USB to Lightning Data Cable K-262 (3.4A)", ur: "KOLO USB to Lightning Data Cable K-262 (3.4A)", unitEn: "Per piece", unitUr: "فی عدد", keys: "kolo k-262 k262 usb lightning iphone data cable fast charging mobile accessories آئی فون کیبل", pop: 402, cod: true, images: ["assets/img/kolo-k262-lightning.jpg"], price: 250, descEn: "KOLO USB to Lightning data cable (K-262) — fast charging up to 3.4A, charge and transfer data.", descUr: "KOLO USB to Lightning data cable (K-262) — fast charging up to 3.4A, charge and transfer data.", featsEn: ["USB to Lightning connector", "Fast charging up to 3.4A (Max)", "Charge and transfer data"], featsUr: ["USB to Lightning connector", "Fast charging up to 3.4A (Max)", "Charge and transfer data"] },
           { id: "kolo-k86-lightning", cat: "mobile", en: "KOLO USB to Lightning Cable K-86 (3A)", ur: "KOLO USB to Lightning Cable K-86 (3A)", unitEn: "Per piece", unitUr: "فی عدد", keys: "kolo k-86 k86 usb lightning iphone charging data cable mobile accessories آئی فون کیبل", pop: 403, cod: true, images: ["assets/img/kolo-k86-lightning.jpg"], price: 260, descEn: "KOLO USB to iPhone charging data cable (K-86) — 3A charging.", descUr: "KOLO USB to iPhone charging data cable (K-86) — 3A charging.", featsEn: ["USB to Lightning connector", "3A charging data cable"], featsUr: ["USB to Lightning connector", "3A charging data cable"] },
           { id: "kolo-k25-lightning", cat: "mobile", en: "KOLO USB to Lightning Cable K-25", ur: "KOLO USB to Lightning Cable K-25", unitEn: "Per piece", unitUr: "فی عدد", keys: "kolo k-25 k25 usb lightning iphone mobile data cable charging cable mobile accessories آئی فون کیبل", pop: 404, cod: true, images: ["assets/img/kolo-k25-lightning.jpg"], price: 220, descEn: "KOLO USB to Lightning mobile data cable (K-25), white.", descUr: "KOLO USB to Lightning mobile data cable (K-25), white.", featsEn: ["USB to Lightning connector", "White colour"], featsUr: ["USB to Lightning connector", "White colour"] },
+          {"id": "kolo-k21-micro", "cat": "mobile", "en": "KOLO USB to Micro Fast Cable K-21", "ur": "KOLO USB to Micro Fast Cable K-21", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "kolo k21 usb micro fast cable charging mobile accessories mobile accessories خواتین", "pop": 405, "cod": true, "images": ["assets/img/kolo-k21-micro.jpg"], "price": 115, "descEn": "KOLO USB to Micro Fast Cable K-21.", "descUr": "KOLO USB to Micro Fast Cable K-21.", "featsEn": ["USB to Micro connector", "Fast cable"], "featsUr": ["USB to Micro connector", "Fast cable"]},
+          {"id": "hifast-hf131", "cat": "mobile", "en": "HiFast HF-131 Gaming Handfree", "ur": "HiFast HF-131 Gaming Handfree", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "hifast hf131 gaming handfree earphone extra bass 3.5mm white mobile accessories خواتین", "pop": 406, "cod": true, "images": ["assets/img/hifast-hf131.jpg"], "price": 260, "descEn": "HiFast HF-131 Gaming Handfree.", "descUr": "HiFast HF-131 Gaming Handfree.", "featsEn": ["Left & right gaming handfree", "Extra bass", "3.5mm AUX", "White colour"], "featsUr": ["Left & right gaming handfree", "Extra bass", "3.5mm AUX", "White colour"]},
+          {"id": "hifast-hf121", "cat": "mobile", "en": "HiFast HF-121 Gaming Handfree", "ur": "HiFast HF-121 Gaming Handfree", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "hifast hf121 gaming handfree earphone extra bass 3.5mm white mobile accessories خواتین", "pop": 407, "cod": true, "images": ["assets/img/hifast-hf121.jpg"], "price": 260, "descEn": "HiFast HF-121 Gaming Handfree.", "descUr": "HiFast HF-121 Gaming Handfree.", "featsEn": ["Left & right gaming handfree", "Extra bass", "3.5mm AUX", "White colour"], "featsUr": ["Left & right gaming handfree", "Extra bass", "3.5mm AUX", "White colour"]},
+          {"id": "hifast-hf111", "cat": "mobile", "en": "HiFast HF-111 Gaming Handfree", "ur": "HiFast HF-111 Gaming Handfree", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "hifast hf111 gaming handfree earphone extra bass 3.5mm white mobile accessories خواتین", "pop": 408, "cod": true, "images": ["assets/img/hifast-hf111.jpg"], "price": 260, "descEn": "HiFast HF-111 Gaming Handfree.", "descUr": "HiFast HF-111 Gaming Handfree.", "featsEn": ["Left & right gaming handfree", "Extra bass", "3.5mm AUX", "White colour"], "featsUr": ["Left & right gaming handfree", "Extra bass", "3.5mm AUX", "White colour"]},
+          {"id": "hifast-hf101", "cat": "mobile", "en": "HiFast HF-101 Gaming Handfree", "ur": "HiFast HF-101 Gaming Handfree", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "hifast hf101 gaming handfree earphone extra bass 3.5mm black mobile accessories خواتین", "pop": 409, "cod": true, "images": ["assets/img/hifast-hf101.jpg"], "price": 260, "descEn": "HiFast HF-101 Gaming Handfree.", "descUr": "HiFast HF-101 Gaming Handfree.", "featsEn": ["Left & right gaming handfree", "Extra bass", "3.5mm AUX", "Black colour"], "featsUr": ["Left & right gaming handfree", "Extra bass", "3.5mm AUX", "Black colour"]},
+          {"id": "buds-pro-3", "cat": "mobile", "en": "Buds Pro 3 ANC/ENC (White + Black)", "ur": "Buds Pro 3 ANC/ENC (White + Black)", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "buds pro 3 anc enc earbuds wireless white black mobile accessories خواتین", "pop": 410, "cod": true, "images": ["assets/img/buds-pro-3.jpg"], "price": 1250, "descEn": "Buds Pro 3 ANC/ENC (White + Black).", "descUr": "Buds Pro 3 ANC/ENC (White + Black).", "featsEn": ["ANC / ENC noise reduction", "Touch control", "Triple mics clear call", "5-20 hrs play time", "White + black"], "featsUr": ["ANC / ENC noise reduction", "Touch control", "Triple mics clear call", "5-20 hrs play time", "White + black"]},
+          {"id": "buds-pro-5", "cat": "mobile", "en": "Buds Pro 5 ANC/ENC (White + Black)", "ur": "Buds Pro 5 ANC/ENC (White + Black)", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "buds pro 5 anc enc earbuds wireless white black latest mobile accessories خواتین", "pop": 411, "cod": true, "images": ["assets/img/buds-pro-5.jpg"], "price": 1380, "descEn": "Buds Pro 5 ANC/ENC (White + Black).", "descUr": "Buds Pro 5 ANC/ENC (White + Black).", "featsEn": ["ANC / ENC noise reduction", "Touch control", "Triple mics clear call", "5-20 hrs play time", "White + black", "Latest model"], "featsUr": ["ANC / ENC noise reduction", "Touch control", "Triple mics clear call", "5-20 hrs play time", "White + black", "Latest model"]},
+          {"id": "pro2-white", "cat": "mobile", "en": "Pro-2 White Earbuds (2nd Generation)", "ur": "Pro-2 White Earbuds (2nd Generation)", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "pro2 white earbuds magsafe buzzer magnet rope cable mobile accessories خواتین", "pop": 412, "cod": true, "images": ["assets/img/pro2-white.jpg"], "price": 1130, "descEn": "Pro-2 White Earbuds (2nd Generation).", "descUr": "Pro-2 White Earbuds (2nd Generation).", "featsEn": ["2nd generation", "MagSafe charging case (USB-C)", "Buzzer magnet", "Rope + cable", "12 months warranty (as printed on pack)"], "featsUr": ["2nd generation", "MagSafe charging case (USB-C)", "Buzzer magnet", "Rope + cable", "12 months warranty (as printed on pack)"]},
+          {"id": "pro2-black", "cat": "mobile", "en": "Pro-2 Black Earbuds (2nd Generation)", "ur": "Pro-2 Black Earbuds (2nd Generation)", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "pro2 black earbuds magsafe buzzer magnet rope cable mobile accessories خواتین", "pop": 413, "cod": true, "images": ["assets/img/pro2-black.jpg"], "price": 1230, "descEn": "Pro-2 Black Earbuds (2nd Generation).", "descUr": "Pro-2 Black Earbuds (2nd Generation).", "featsEn": ["2nd generation", "MagSafe charging case (USB-C)", "Buzzer magnet", "Rope + cable", "12 months warranty (as printed on pack)"], "featsUr": ["2nd generation", "MagSafe charging case (USB-C)", "Buzzer magnet", "Rope + cable", "12 months warranty (as printed on pack)"]},
+          {"id": "ladies-bra-822", "cat": "ladies", "en": "Ladies Bra Code 822 (Sizes 32-42)", "ur": "Ladies Bra Code 822 (Sizes 32-42)", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "ladies bra 822 lawn skin colour sizes mobile accessories خواتین", "pop": 414, "cod": true, "images": ["assets/img/ladies-bra-822.jpg"], "price": 410, "descEn": "Ladies Bra Code 822 (Sizes 32-42).", "descUr": "Ladies Bra Code 822 (Sizes 32-42).", "featsEn": ["Code 822", "Sizes 32-42", "Mix colours", "Confirm size and colour on WhatsApp"], "featsUr": ["Code 822", "Sizes 32-42", "Mix colours", "Confirm size and colour on WhatsApp"]},
+          {"id": "ladies-bra-827", "cat": "ladies", "en": "Ladies Bra Code 827 (Sizes 32-42)", "ur": "Ladies Bra Code 827 (Sizes 32-42)", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "ladies bra 827 chicken lawn coloured box packing sizes mobile accessories خواتین", "pop": 415, "cod": true, "images": ["assets/img/ladies-bra-827.jpg"], "price": 450, "descEn": "Ladies Bra Code 827 (Sizes 32-42).", "descUr": "Ladies Bra Code 827 (Sizes 32-42).", "featsEn": ["Code 827", "Sizes 32-42", "4 colours", "Box packing", "Confirm size and colour on WhatsApp"], "featsUr": ["Code 827", "Sizes 32-42", "4 colours", "Box packing", "Confirm size and colour on WhatsApp"]},
+          {"id": "ladies-bra-802", "cat": "ladies", "en": "Ladies Bra Code 802 Print (Sizes 32-42)", "ur": "Ladies Bra Code 802 Print (Sizes 32-42)", "unitEn": "Per piece", "unitUr": "فی عدد", "keys": "ladies bra 802 indian digital print malai jersey sizes خواتین", "pop": 416, "cod": true, "images": ["assets/img/ladies-bra-802-a.jpg", "assets/img/ladies-bra-802-b.jpg", "assets/img/ladies-bra-802-c.jpg"], "price": 465, "descEn": "Ladies Bra Code 802 Print (Sizes 32-42) — Indian digital print malai jersey, 3 designs shown.", "descUr": "Ladies Bra Code 802 Print (Sizes 32-42) — Indian digital print malai jersey, 3 designs shown.", "featsEn": ["Code 802", "Sizes 32-42", "3 print designs shown", "Confirm size and design on WhatsApp"], "featsUr": ["Code 802", "Sizes 32-42", "3 print designs shown", "Confirm size and design on WhatsApp"]},
           /* Winter items approved by the owner (2026-11-30). No prices had been
              given for them yet, so — like the other unpriced items — they carry no
              price field and honestly show "Coming Soon" until the owner sets his
@@ -2592,6 +2614,7 @@
         var viewHome = $("view-home"), viewResults = $("view-results"), viewProduct = $("view-product");
         var prodGrid = $("prod-grid"), flashGrid = $("flash-grid"), resultsGrid = $("results-grid"), relatedGrid = $("related-grid");
         var searchInput = $("search-input");
+        (function () { var dl = $("search-suggestions"); if (!dl) return; var seen = {}; ITEMS.forEach(function (it) { if (!seen[it.en]) { seen[it.en] = 1; var o = document.createElement("option"); o.value = it.en; dl.appendChild(o); } }); })();
 
         /* ----- view switching ----- */
         function showView(v) {
@@ -2778,6 +2801,8 @@
           { en: "Cosmetics", ur: "کاسمیٹکس", img: "assets/img/img-a0bf81e6d69c.jpg", cats: ["haircare", "skincare", "care"] },
           { en: "Hair Color", ur: "ہیئر کلر", img: "assets/img/img-534dcf4e1a5a.jpg", product: "haircolor" },
           { en: "Winter", ur: "سردیوں کا سامان", img: "assets/img/img-88bf2e2ebd46.jpg", anchor: "winter" },
+          { en: "Mobile Accessories", ur: "موبائل لوازمات", img: "assets/img/buds-pro-3.jpg", cats: ["mobile"] },
+          { en: "Ladies Essentials", ur: "خواتین کا سامان", img: "assets/img/ladies-bra-822.jpg", cats: ["ladies"] },
           { en: "Daily Groceries", ur: "روزمرہ کا سامان", img: "assets/img/img-1447f53ca308.webp", cats: ["grains", "oilghee", "spices", "snacks", "drinks", "dairy", "household", "stationery"] }
         ];
         function buildCats() {
