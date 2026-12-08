@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://gkhz.netlify.app/</loc><lastmod>2026-12-02</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://gkhz.netlify.app/privacy.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gkhz.netlify.app/terms.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gkhz.netlify.app/shipping.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gkhz.netlify.app/returns.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://gkhz.netlify.app/faq.html</loc><lastmod>2026-12-02</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://gkhz-store.github.io/</loc><lastmod>2026-12-08</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://gkhz-store.github.io/privacy.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://gkhz-store.github.io/terms.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://gkhz-store.github.io/shipping.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://gkhz-store.github.io/returns.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://gkhz-store.github.io/faq.html</loc><lastmod>2026-12-08</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
 </urlset>
