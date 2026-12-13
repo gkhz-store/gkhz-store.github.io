@@ -1,0 +1,22 @@
+# Ghar Ki Har Zaroorat (GKHZ)
+
+> Online general store in Lahore, Pakistan. Customers pick items, make a cart and order on WhatsApp. Cash on Delivery is available. No sign-up is needed to order.
+
+## Main pages
+- [Home / Shop](https://gkhz-store.github.io/): all products, prices and WhatsApp ordering
+- [FAQ](https://gkhz-store.github.io/faq.html): common questions about prices, ordering and delivery
+- [Shipping](https://gkhz-store.github.io/shipping.html): delivery information (charges depend on distance and are told per customer)
+- [Returns](https://gkhz-store.github.io/returns.html): returns information
+- [Privacy](https://gkhz-store.github.io/privacy.html)
+- [Terms](https://gkhz-store.github.io/terms.html)
+
+## What the store sells
+Dry fruits (Anjeer/dried figs, Akhrot/walnuts, Kaju, Kishmish, Pista), Apple Hair Color, cosmetics and personal care, stitched and unstitched suits, mobile accessories (cables, handfrees, earbuds) and ladies essentials.
+
+## Key prices
+- Anjeer (dried figs): Price RS 2550 per kg
+- Akhrot (walnuts): Price RS 1500 per kg
+- Apple Hair Color: Price RS 2625 per 1000g pack
+
+## Ordering
+Order on WhatsApp: +92 300 4451380. Payment: Cash on Delivery, Easypaisa, JazzCash, Bank Transfer.
