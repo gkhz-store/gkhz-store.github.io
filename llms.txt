@@ -6,7 +6,7 @@
 - [Home / Shop](https://gkhz-store.github.io/): all products, prices and WhatsApp ordering
 - [FAQ](https://gkhz-store.github.io/faq.html): common questions about prices, ordering and delivery
 - [Shipping](https://gkhz-store.github.io/shipping.html): delivery information (charges depend on distance and are told per customer)
-- [Returns](https://gkhz-store.github.io/returns.html): returns information
+- [Returns](https://gkhz-store.github.io/returns.html): return within 3 days of receiving the item; contact on WhatsApp. Wrong or faulty item: replacement or refund as agreed on WhatsApp
 - [Privacy](https://gkhz-store.github.io/privacy.html)
 - [Terms](https://gkhz-store.github.io/terms.html)
 
@@ -19,4 +19,4 @@ Dry fruits (Anjeer/dried figs, Akhrot/walnuts, Kaju, Kishmish, Pista), Apple Hai
 - Apple Hair Color: Price RS 2625 per 1000g pack
 
 ## Ordering
-Order on WhatsApp: +92 300 4451380. Payment: Cash on Delivery, Easypaisa, JazzCash, Bank Transfer.
+Order on WhatsApp: +92 300 4451380. Payment: Cash on Delivery, Easypaisa, JazzCash, Bank Transfer. Returns: within 3 days of receiving the item — contact on WhatsApp.
