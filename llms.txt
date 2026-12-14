@@ -16,6 +16,9 @@ Dry fruits (Anjeer/dried figs, Akhrot/walnuts, Kaju, Kishmish, Pista), Apple Hai
 ## Key prices
 - Anjeer (dried figs): Price RS 2550 per kg
 - Akhrot (walnuts): Price RS 1500 per kg
+- Kaju (cashews): Price RS 4450 per kg
+- Kishmish (raisins): Price RS 1999 per kg
+- Pista (pistachios): Price RS 6600 per kg
 - Apple Hair Color: Price RS 2625 per 1000g pack
 
 ## Ordering
