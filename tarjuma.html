@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ur">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="اردو ⇄ عربی مفت ترجمہ — Ghar Ki Har Zaroorat (GKHZ) کی طرف سے مفت۔ Urdu bolain, Arabic sunai degi. Arabic bolain, Urdu sunai degi." />
+<link rel="icon" href="data:," />
+<title>Urdu ⇄ Arabic Tarjuma — GKHZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;700&family=Noto+Nastaliq+Urdu:wght@500;700&display=swap" rel="stylesheet" />
+<style>
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  :root{
+    --ink:#1a1a14; --paper:#f6eeda; --paper2:#fffaf0;
+    --teal:#0e4d64; --green:#0b5d3b; --amber:#e8a317; --wa:#1faa55;
+    --muted:#5b5340;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f3ecd9; --paper:#171a16; --paper2:#20241f; --muted:#c9bfa4; }
+  }
+  html,body{ height:100%; }
+  body{
+    margin:0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background:var(--paper); color:var(--ink);
+    padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+  }
+  button, a.btn { min-height:2.75rem; font:inherit; cursor:pointer; }
+  .urdu{ font-family:"Noto Nastaliq Urdu", serif; }
+  .arabic{ font-family:"Noto Naskh Arabic", serif; }
+
+  .app{ display:flex; flex-direction:column; height:calc(100dvh - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); max-width:760px; margin:0 auto; }
+
+  /* ---- GKHZ bars ---- */
+  .brandbar{
+    display:flex; align-items:center; justify-content:space-between; gap:.6rem;
+    padding:.45rem .9rem; background:var(--ink); color:var(--paper);
+    flex:0 0 auto;
+  }
+  @media (prefers-color-scheme: dark){ .brandbar{ background:#000; color:#f3ecd9; } }
+  .brandbar .name{ font-weight:800; font-size:1.02rem; letter-spacing:.01em; line-height:1.25; }
+  .brandbar .name small{ display:block; font-weight:600; font-size:.72rem; opacity:.75; letter-spacing:.14em; }
+  .brandbar .free{ font-size:1rem; line-height:1.9; text-align:right; color:var(--amber); font-weight:700; }
+
+  .shopbar{
+    flex:0 0 auto; display:flex; gap:.6rem; padding:.6rem .8rem calc(.6rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background:var(--paper2); border-top:2px solid rgba(128,110,60,.35);
+  }
+  .shopbar a{
+    flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-decoration:none; border-radius:1rem; padding:.45rem .4rem; min-height:3.6rem;
+    font-weight:800; font-size:1rem; line-height:1.3; text-align:center;
+  }
+  .shopbar a .urdu{ font-size:1.05rem; line-height:1.9; font-weight:700; }
+  .shopbar a:active{ transform:scale(.98); }
+  .btn-shop{ background:var(--amber); color:#1a1a14; }
+  .btn-wa{ background:var(--wa); color:#fff; }
+
+  /* ---- Language halves ---- */
+  .half{ flex:1 1 0; min-height:0; display:flex; flex-direction:column; color:#fff; }
+  .half.ar{ background:var(--teal); }
+  .half.ur{ background:var(--green); }
+  .half.flipped{ transform:rotate(180deg); }
+  .half .head{ display:flex; align-items:center; justify-content:space-between; padding:.35rem 1.1rem 0; }
+  .half .head .script{ font-size:1.7rem; font-weight:700; line-height:1.6; }
+  .half .head .roman{ font-size:.85rem; font-weight:800; letter-spacing:.22em; text-transform:uppercase; opacity:.8; }
+  .half .stage{
+    flex:1 1 0; min-height:0; overflow-y:auto; display:flex; align-items:center; justify-content:center;
+    padding:.2rem 1.4rem; text-align:center;
+  }
+  .half .stage p{ margin:0; font-size:clamp(1.55rem, 6vw, 2.3rem); font-weight:600; line-height:1.85; }
+  .half .stage p.empty{ font-size:1.05rem; font-weight:700; opacity:.65; font-family:system-ui,sans-serif; line-height:1.5; }
+  .notice{ margin:0; padding:0 1.2rem; text-align:center; color:#ffd98a; font-size:1.1rem; line-height:1.9; min-height:0; }
+  .notice:empty{ display:none; }
+  .controls{ display:flex; align-items:center; justify-content:center; gap:1rem; padding:.25rem 1rem 0; }
+  .mic{
+    width:7rem; height:7rem; border-radius:50%; border:none; flex:0 0 auto;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.1rem;
+    background:rgba(255,255,255,.16); color:#fff; box-shadow:0 0 0 4px rgba(255,255,255,.7), 0 12px 28px rgba(0,0,0,.35);
+  }
+  .mic:active{ transform:scale(.95); }
+  .mic svg{ width:2.9rem; height:2.9rem; }
+  .mic .miclabel{ font-size:1.2rem; font-weight:700; line-height:1.5; }
+  .mic.listening{ background:var(--amber); color:#1a1a14; animation:pulse 1s ease-in-out infinite; }
+  @keyframes pulse{ 50%{ box-shadow:0 0 0 10px rgba(232,163,23,.45), 0 12px 28px rgba(0,0,0,.35);} }
+  @media (prefers-reduced-motion: reduce){ .mic.listening{ animation:none; } }
+  .speaker{
+    width:4rem; height:4rem; border-radius:50%; border:none; flex:0 0 auto;
+    display:none; align-items:center; justify-content:center;
+    background:rgba(255,255,255,.16); color:#fff; box-shadow:0 0 0 2px rgba(255,255,255,.6);
+  }
+  .speaker.show{ display:flex; }
+  .speaker:active{ transform:scale(.95); }
+  .speaker svg{ width:1.8rem; height:1.8rem; }
+  .hint{ margin:0; padding:.15rem 1rem 0; text-align:center; font-weight:800; font-size:1rem; }
+  .hint .scriptline{ display:block; font-weight:600; font-size:1.05rem; line-height:1.8; }
+  .typeform{ display:flex; gap:.5rem; padding:.45rem .9rem .7rem; }
+  .typeform input{
+    flex:1 1 auto; min-width:0; min-height:3rem; border:none; border-radius:999px;
+    padding:.3rem 1.1rem; font-size:1.1rem; background:rgba(255,255,255,.96); color:#1a1a14;
+  }
+  .typeform input::placeholder{ color:#8a8272; }
+  .typeform button{
+    flex:0 0 auto; min-height:3rem; border:none; border-radius:999px; padding:.3rem 1.2rem;
+    background:var(--amber); color:#1a1a14; font-weight:800; font-size:1.05rem; line-height:1.7;
+  }
+  .typeform button:active{ transform:scale(.95); }
+
+  .divider{
+    flex:0 0 auto; display:flex; align-items:center; justify-content:center; gap:.8rem; flex-wrap:wrap;
+    padding:.4rem .8rem; background:var(--paper);
+  }
+  .divider .pair{ font-size:1.15rem; font-weight:700; line-height:1.9; color:var(--green); }
+  @media (prefers-color-scheme: dark){ .divider .pair{ color:#7fd6a8; } }
+  .divider button{
+    border:none; border-radius:999px; padding:.45rem 1rem; min-height:2.75rem;
+    background:var(--ink); color:var(--paper); font-weight:700; font-size:.92rem;
+  }
+  @media (prefers-color-scheme: dark){ .divider button{ background:#f3ecd9; color:#171a16; } }
+  .divider button:active{ transform:scale(.96); }
+  .divider .nomic{ font-size:.9rem; font-weight:800; color:#b3541e; display:none; }
+  .divider .nomic.show{ display:inline; }
+
+  /* ---- START screen ---- */
+  .startscreen{
+    position:fixed; top:0; left:0; right:0; z-index:20; overflow:hidden;
+    height:calc(100dvh - max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+    background:var(--paper); color:var(--ink);
+    display:flex; flex-direction:column;
+  }
+  .startscreen[hidden]{ display:none; }
+  .startscreen .inner{
+    flex:1; min-height:0; width:100%; max-width:560px; margin:0 auto; overflow-y:auto;
+    display:flex; flex-direction:column; align-items:center; justify-content:safe center;
+    gap:clamp(.35rem, 1.6vh, 1rem); padding:.6rem 1.4rem; text-align:center;
+  }
+  .startscreen .inner > *{ flex:0 0 auto; }
+  .startscreen .pairbig{ display:flex; align-items:center; gap:1rem; }
+  .startscreen .pairbig .ar-name{ font-size:clamp(2rem, 6.5vh, 2.9rem); font-weight:700; color:var(--teal); line-height:1.5; }
+  .startscreen .pairbig .ur-name{ font-size:clamp(2rem, 6.5vh, 2.9rem); font-weight:700; color:var(--green); line-height:1.8; }
+  @media (prefers-color-scheme: dark){
+    .startscreen .pairbig .ar-name{ color:#7fc4dd; }
+    .startscreen .pairbig .ur-name{ color:#7fd6a8; }
+  }
+  .startscreen .pairbig .swap{ font-size:2.2rem; }
+  .startscreen p{ margin:0; }
+  .startscreen .ur-line{ font-size:clamp(1.05rem, 3.2vh, 1.45rem); line-height:2; }
+  .startscreen .ar-line{ font-size:clamp(1rem, 3vh, 1.35rem); line-height:1.8; color:var(--teal); }
+  @media (prefers-color-scheme: dark){ .startscreen .ar-line{ color:#7fc4dd; } }
+  .startscreen .roman-line{ font-size:1.05rem; font-weight:700; color:var(--muted); }
+  .startbtn{
+    margin-top:.4rem; width:100%; max-width:24rem; border:none; border-radius:999px;
+    background:var(--green); color:#fff; padding:clamp(.6rem, 2vh, 1.1rem) 1.5rem;
+    box-shadow:0 12px 32px rgba(11,93,59,.45);
+  }
+  .startbtn:active{ transform:scale(.98); }
+  .startbtn .big{ display:block; font-size:clamp(1.8rem, 5.5vh, 2.4rem); font-weight:900; letter-spacing:.04em; }
+  .startbtn .ur{ display:block; font-size:clamp(1.1rem, 3.4vh, 1.5rem); line-height:1.9; font-weight:700; }
+  .startbtn .roman{ display:block; font-size:1rem; font-weight:700; opacity:.9; }
+  .startscreen .freeline{ font-size:clamp(1rem, 2.9vh, 1.25rem); line-height:2; font-weight:700; color:var(--green); }
+  @media (prefers-color-scheme: dark){ .startscreen .freeline{ color:#7fd6a8; } }
+
+  @media (max-height:840px){
+    .brandbar{ padding:.3rem .9rem; }
+    .shopbar{ padding:.45rem .8rem calc(.45rem + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); }
+    .shopbar a{ min-height:3rem; padding:.25rem .4rem; font-size:.92rem; }
+    .shopbar a .urdu{ font-size:.98rem; line-height:1.7; }
+    .startscreen .inner{ gap:.3rem; padding:.4rem 1.2rem; }
+    .startscreen .pairbig .ar-name, .startscreen .pairbig .ur-name{ font-size:1.85rem; }
+    .startscreen .pairbig .swap{ font-size:1.5rem; }
+    .startscreen .ur-line{ font-size:1.08rem; line-height:1.9; }
+    .startscreen .ar-line{ font-size:1rem; line-height:1.65; }
+    .startscreen .roman-line{ font-size:.92rem; }
+    .startbtn{ padding:.55rem 1.4rem; margin-top:0; }
+    .startbtn .big{ font-size:1.7rem; }
+    .startbtn .ur{ font-size:1.1rem; line-height:1.75; }
+    .startbtn .roman{ font-size:.9rem; }
+    .startscreen .freeline{ font-size:1.02rem; line-height:1.85; }
+  }
+  @media (max-height:640px){
+    .mic{ width:5.6rem; height:5.6rem; }
+    .mic svg{ width:2.3rem; height:2.3rem; }
+    .half .head .script{ font-size:1.35rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- START screen -->
+<div class="startscreen" id="startscreen">
+  <div class="brandbar">
+    <div class="name">Ghar Ki Har Zaroorat<small>G K H Z</small></div>
+    <div class="free urdu" dir="rtl" lang="ur">مفت ترجمہ</div>
+  </div>
+  <div class="inner">
+    <div class="pairbig" dir="rtl">
+      <span class="ar-name arabic" lang="ar">العربية</span>
+      <span class="swap" aria-hidden="true">⇄</span>
+      <span class="ur-name urdu" lang="ur">اردو</span>
+    </div>
+    <p class="ur-line urdu" dir="rtl" lang="ur">اردو بولیں، عربی سنائی دے گی۔<br />عربی بولیں، اردو سنائی دے گی۔</p>
+    <p class="ar-line arabic" dir="rtl" lang="ar">تكلّم بالعربية وستسمع الأردية، وتكلّم بالأردية وستسمع العربية</p>
+    <p class="roman-line">Urdu bolain, Arabic sunai degi.<br />Arabic bolain, Urdu sunai degi.</p>
+    <button type="button" class="startbtn" id="startbtn" aria-label="Start — Urdu se Arabic tarjuma karo">
+      <span class="big">▶ START</span>
+      <span class="ur urdu" dir="rtl" lang="ur">شروع کریں</span>
+      <span class="roman">Shuru karain</span>
+    </button>
+    <p class="freeline urdu" dir="rtl" lang="ur">یہ ترجمہ پیج GKHZ کی طرف سے مفت ہے</p>
+  </div>
+  <div class="shopbar">
+    <a class="btn-shop" href="https://gkhz-store.github.io/" target="_blank" rel="noopener">
+      <span class="urdu" dir="rtl" lang="ur">ہماری دکان دیکھیں</span>
+      <span>🛒 GKHZ Shop</span>
+    </a>
+    <a class="btn-wa" href="https://wa.me/923004451380?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%D8%8C%20%D9%85%D8%AC%DA%BE%DB%92%20%D8%A2%D8%B1%DA%88%D8%B1%20%DA%A9%D8%B1%D9%86%D8%A7%20%DB%81%DB%92" target="_blank" rel="noopener">
+      <span class="urdu" dir="rtl" lang="ur">واٹس ایپ پر آرڈر کریں</span>
+      <span>WhatsApp: 0300 4451380</span>
+    </a>
+  </div>
+</div>
+
+<!-- Translator -->
+<div class="app" id="app" hidden>
+  <div class="brandbar">
+    <div class="name">Ghar Ki Har Zaroorat<small>G K H Z</small></div>
+    <div class="free urdu" dir="rtl" lang="ur">یہ ترجمہ پیج GKHZ کی طرف سے مفت ہے</div>
+  </div>
+
+  <!-- Arabic (top) -->
+  <section class="half ar" id="half-ar" aria-label="Arabic">
+    <div class="head">
+      <span class="script arabic" dir="rtl" lang="ar">العربية</span>
+      <span class="roman">Arabic</span>
+    </div>
+    <div class="stage"><p class="empty" id="text-ar">Arabic yahan aayegi</p></div>
+    <p class="notice arabic" id="notice-ar" dir="rtl" lang="ar" role="status"></p>
+    <div class="controls">
+      <button type="button" class="mic" id="mic-ar" aria-label="Start — Arabic bolain, mic dabain" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Z"/><path d="M17.3 11a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-1.7Z"/></svg>
+        <span class="miclabel arabic" dir="rtl" lang="ar">تكلّم</span>
+      </button>
+      <button type="button" class="speaker" id="speak-ar" aria-label="Arabic dobara sunain">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.6a4.5 4.5 0 0 1 0 6.8l-1.2-1.2a2.8 2.8 0 0 0 0-4.4l1.2-1.2ZM18.8 6a8 8 0 0 1 0 12l-1.2-1.2a6.3 6.3 0 0 0 0-9.6L18.8 6Z"/></svg>
+      </button>
+    </div>
+    <p class="hint" id="hint-ar">Arabic bolain</p>
+    <form class="typeform" id="form-ar">
+      <input id="input-ar" aria-label="Arabic likh kar bhejein" placeholder="اكتب هنا…" dir="rtl" lang="ar" maxlength="1000" class="arabic" autocomplete="off" />
+      <button type="submit" class="urdu" aria-label="Arabic tarjuma karo">ترجمہ کریں</button>
+    </form>
+  </section>
+
+  <div class="divider">
+    <span class="pair urdu" dir="rtl" lang="ur">اردو ⇄ عربی</span>
+    <button type="button" id="flipbtn" aria-label="Upar wala Arabic hissa ulta karo, samne wale ke liye" aria-pressed="false">🔄 Samne wale ke liye ulta karo</button>
+    <span class="nomic" id="nomic">Mic nahi chal raha — likh kar bhejein</span>
+  </div>
+
+  <!-- Urdu (bottom) -->
+  <section class="half ur" id="half-ur" aria-label="Urdu">
+    <div class="head">
+      <span class="script urdu" dir="rtl" lang="ur">اردو</span>
+      <span class="roman">Urdu</span>
+    </div>
+    <div class="stage"><p class="empty" id="text-ur">Urdu yahan aayegi</p></div>
+    <p class="notice urdu" id="notice-ur" dir="rtl" lang="ur" role="status"></p>
+    <div class="controls">
+      <button type="button" class="mic" id="mic-ur" aria-label="Start — Urdu bolain, mic dabain" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v5a3 3 0 0 0 3 3Z"/><path d="M17.3 11a5.3 5.3 0 0 1-10.6 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-1.7Z"/></svg>
+        <span class="miclabel urdu" dir="rtl" lang="ur">بولیں</span>
+      </button>
+      <button type="button" class="speaker" id="speak-ur" aria-label="Urdu dobara sunain">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z"/><path d="M16.5 8.6a4.5 4.5 0 0 1 0 6.8l-1.2-1.2a2.8 2.8 0 0 0 0-4.4l1.2-1.2ZM18.8 6a8 8 0 0 1 0 12l-1.2-1.2a6.3 6.3 0 0 0 0-9.6L18.8 6Z"/></svg>
+      </button>
+    </div>
+    <p class="hint" id="hint-ur">Urdu bolain</p>
+    <form class="typeform" id="form-ur">
+      <input id="input-ur" aria-label="Urdu likh kar bhejein" placeholder="یہاں لکھیں…" dir="rtl" lang="ur" maxlength="1000" class="urdu" autocomplete="off" />
+      <button type="submit" class="urdu" aria-label="Urdu tarjuma karo">ترجمہ کریں</button>
+    </form>
+  </section>
+
+  <div class="shopbar">
+    <a class="btn-shop" href="https://gkhz-store.github.io/" target="_blank" rel="noopener">
+      <span class="urdu" dir="rtl" lang="ur">ہماری دکان دیکھیں</span>
+      <span>🛒 GKHZ Shop</span>
+    </a>
+    <a class="btn-wa" href="https://wa.me/923004451380?text=%D8%A7%D9%84%D8%B3%D9%84%D8%A7%D9%85%20%D8%B9%D9%84%DB%8C%DA%A9%D9%85%D8%8C%20%D9%85%D8%AC%DA%BE%DB%92%20%D8%A2%D8%B1%DA%88%D8%B1%20%DA%A9%D8%B1%D9%86%D8%A7%20%DB%81%DB%92" target="_blank" rel="noopener">
+      <span class="urdu" dir="rtl" lang="ur">واٹس ایپ پر آرڈر کریں</span>
+      <span>WhatsApp: 0300 4451380</span>
+    </a>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var META = {
+    ar: {
+      recognitionLang: "ar-SA", speechLang: "ar-SA", fontClass: "arabic",
+      speakRoman: "Arabic bolain", listeningRoman: "Sun raha hoon… ab bolain",
+      listening: "أستمع إليك… تكلّم الآن",
+      translating: "جارٍ الترجمة…",
+      failed: "لم تتم الترجمة، حاول مرة أخرى",
+      micBlocked: "اسمح باستخدام الميكروفون ثم حاول مرة أخرى",
+      noSpeech: "لم أسمع شيئًا، اضغط وتكلّم مرة أخرى",
+      micMissing: "الميكروفون لا يعمل هنا، اكتب في الأسفل",
+      genericError: "حدث خطأ، حاول مرة أخرى أو اكتب في الأسفل"
+    },
+    ur: {
+      recognitionLang: "ur-PK", speechLang: "ur-PK", fontClass: "urdu",
+      speakRoman: "Urdu bolain", listeningRoman: "Sun raha hoon… ab bolain",
+      listening: "سن رہا ہوں… اب بولیں",
+      translating: "ترجمہ ہو رہا ہے…",
+      failed: "ترجمہ نہیں ہوا، دوبارہ کوشش کریں",
+      micBlocked: "مائیک کی اجازت دیں، پھر دوبارہ دبائیں",
+      noSpeech: "آواز نہیں آئی، دوبارہ دبا کر بولیں",
+      micMissing: "اس فون میں مائیک نہیں چل رہا، نیچے لکھ کر بھیجیں",
+      genericError: "کچھ مسئلہ ہوا، دوبارہ کوشش کریں یا نیچے لکھیں"
+    }
+  };
+  var texts = { ur: "", ar: "" };
+  var listening = null;
+  var recognition = null;
+  var finalText = "";
+
+  function el(id) { return document.getElementById(id); }
+  function other(lang) { return lang === "ur" ? "ar" : "ur"; }
+
+  function showText(lang, text) {
+    var node = el("text-" + lang);
+    node.textContent = text;
+    node.className = META[lang].fontClass;
+    node.setAttribute("dir", "rtl");
+    node.setAttribute("lang", lang);
+  }
+  function setNotice(lang, msg) { el("notice-" + lang).textContent = msg || ""; }
+  function setHint(lang, isListening) {
+    var hint = el("hint-" + lang);
+    if (isListening) {
+      hint.innerHTML = "";
+      hint.appendChild(document.createTextNode(META[lang].listeningRoman));
+      var line = document.createElement("span");
+      line.className = "scriptline " + META[lang].fontClass;
+      line.setAttribute("dir", "rtl");
+      line.setAttribute("lang", lang);
+      line.textContent = META[lang].listening;
+      hint.appendChild(line);
+    } else {
+      hint.textContent = META[lang].speakRoman;
+    }
+  }
+
+  function speak(text, lang) {
+    if (!("speechSynthesis" in window) || !text.trim()) return;
+    window.speechSynthesis.cancel();
+    var utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = META[lang].speechLang;
+    utterance.rate = 0.95;
+    var voices = window.speechSynthesis.getVoices();
+    var prefix = lang === "ar" ? "ar" : "ur";
+    var voice = null;
+    for (var i = 0; i < voices.length; i++) {
+      if (voices[i].lang.toLowerCase().indexOf(prefix) === 0) { voice = voices[i]; break; }
+    }
+    if (!voice && lang === "ur") {
+      for (var j = 0; j < voices.length; j++) {
+        if (voices[j].lang.toLowerCase().indexOf("hi") === 0) { voice = voices[j]; break; }
+      }
+    }
+    if (voice) utterance.voice = voice;
+    window.speechSynthesis.speak(utterance);
+  }
+
+  /* Free public translation, client-side. Try Google Translate's public
+     endpoint first, then MyMemory; both send CORS headers. */
+  function translateViaGoogle(text, from, to) {
+    var url = "https://translate.googleapis.com/translate_a/single?client=gtx&sl=" +
+      from + "&tl=" + to + "&dt=t&q=" + encodeURIComponent(text);
+    return fetch(url).then(function (res) {
+      if (!res.ok) throw new Error("google " + res.status);
+      return res.json();
+    }).then(function (data) {
+      var parts = (data && data[0]) || [];
+      var out = "";
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i] && parts[i][0]) out += parts[i][0];
+      }
+      if (!out.trim()) throw new Error("google empty");
+      return out.trim();
+    });
+  }
+  function translateViaMyMemory(text, from, to) {
+    var url = "https://api.mymemory.translated.net/get?q=" +
+      encodeURIComponent(text) + "&langpair=" + from + "|" + to;
+    return fetch(url).then(function (res) { return res.json(); }).then(function (data) {
+      var out = data && data.responseData && data.responseData.translatedText;
+      if (!out || String(data.responseStatus) !== "200" ||
+          out.indexOf("MYMEMORY WARNING") === 0) {
+        throw new Error("mymemory unavailable");
+      }
+      return out.trim();
+    });
+  }
+  function translateText(text, from, to) {
+    return translateViaGoogle(text, from, to).catch(function () {
+      return translateViaMyMemory(text, from, to);
+    });
+  }
+
+  function runTranslation(from, rawText) {
+    var clean = (rawText || "").trim();
+    if (!clean) return;
+    var to = other(from);
+    texts[from] = clean;
+    showText(from, clean);
+    el("speak-" + from).classList.add("show");
+    setNotice(from, "");
+    setNotice(to, META[to].translating);
+    translateText(clean, from, to).then(function (translated) {
+      texts[to] = translated;
+      showText(to, translated);
+      el("speak-" + to).classList.add("show");
+      setNotice(to, "");
+      speak(translated, to);
+    }).catch(function () {
+      setNotice(to, META[to].failed);
+    });
+  }
+
+  function recognitionCtor() {
+    return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+  }
+
+  function setListeningUI(lang, on) {
+    var mic = el("mic-" + lang);
+    mic.classList.toggle("listening", on);
+    mic.setAttribute("aria-pressed", on ? "true" : "false");
+    mic.setAttribute("aria-label", on
+      ? META[lang].speakRoman.replace("bolain", "sunna band karo")
+      : "Start — " + META[lang].speakRoman + ", mic dabain");
+    setHint(lang, on);
+  }
+
+  function startListening(lang) {
+    if (listening === lang && recognition) { recognition.stop(); return; }
+    var Ctor = recognitionCtor();
+    if (!Ctor) { setNotice(lang, META[lang].micMissing); return; }
+    if (recognition) { try { recognition.abort(); } catch (e) {} }
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+
+    var rec = new Ctor();
+    recognition = rec;
+    rec.lang = META[lang].recognitionLang;
+    rec.interimResults = true;
+    rec.continuous = false;
+    rec.maxAlternatives = 1;
+    finalText = "";
+    setNotice(lang, "");
+
+    rec.onresult = function (event) {
+      var interim = "";
+      for (var i = event.resultIndex; i < event.results.length; i++) {
+        var result = event.results[i];
+        if (!result) continue;
+        if (result.isFinal) finalText += result[0].transcript;
+        else interim += result[0].transcript;
+      }
+      var shown = interim || finalText;
+      if (shown) showText(lang, shown);
+    };
+    rec.onerror = function (event) {
+      if (listening === lang) { listening = null; setListeningUI(lang, false); }
+      if (event.error === "not-allowed" || event.error === "service-not-allowed") {
+        setNotice(lang, META[lang].micBlocked);
+      } else if (event.error === "no-speech") {
+        setNotice(lang, META[lang].noSpeech);
+      } else if (event.error !== "aborted") {
+        setNotice(lang, META[lang].genericError);
+      }
+    };
+    rec.onend = function () {
+      if (listening === lang) { listening = null; setListeningUI(lang, false); }
+      var done = finalText.trim();
+      finalText = "";
+      if (done) runTranslation(lang, done);
+    };
+
+    listening = lang;
+    setListeningUI(lang, true);
+    try { rec.start(); } catch (e) {
+      listening = null;
+      setListeningUI(lang, false);
+    }
+  }
+
+  ["ar", "ur"].forEach(function (lang) {
+    el("mic-" + lang).addEventListener("click", function () { startListening(lang); });
+    el("speak-" + lang).addEventListener("click", function () { speak(texts[lang], lang); });
+    el("form-" + lang).addEventListener("submit", function (event) {
+      event.preventDefault();
+      var input = el("input-" + lang);
+      var value = input.value.trim();
+      if (!value) return;
+      input.value = "";
+      runTranslation(lang, value);
+    });
+  });
+
+  el("flipbtn").addEventListener("click", function () {
+    var half = el("half-ar");
+    var flipped = half.classList.toggle("flipped");
+    this.setAttribute("aria-pressed", flipped ? "true" : "false");
+  });
+
+  if (!recognitionCtor()) el("nomic").classList.add("show");
+  if ("speechSynthesis" in window) {
+    window.speechSynthesis.getVoices();
+    window.speechSynthesis.onvoiceschanged = function () {
+      window.speechSynthesis.getVoices();
+    };
+  }
+
+  el("startbtn").addEventListener("click", function () {
+    el("startscreen").hidden = true;
+    el("app").hidden = false;
+    // This tap unlocks speech so translations can speak aloud afterwards.
+    speak("السلام علیکم! اب اردو والا بٹن دبا کر بولیں، عربی میں ترجمہ سنائی دے گا۔", "ur");
+  });
+})();
+</script>
+</body>
+</html>
