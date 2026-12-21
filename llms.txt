@@ -4,6 +4,7 @@
 
 ## Main pages
 - [Home / Shop](https://gkhz-store.github.io/): all products, prices and WhatsApp ordering
+- [Urdu-Arabic Tarjuma](https://gkhz-store.github.io/tarjuma.html): free Urdu to Arabic and Arabic to Urdu voice translator
 - [FAQ](https://gkhz-store.github.io/faq.html): common questions about prices, ordering and delivery
 - [Shipping](https://gkhz-store.github.io/shipping.html): delivery information (charges depend on distance and are told per customer)
 - [Returns](https://gkhz-store.github.io/returns.html): return within 3 days of receiving the item; contact on WhatsApp. Wrong or faulty item: replacement or refund as agreed on WhatsApp
