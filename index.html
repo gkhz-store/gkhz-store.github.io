@@ -33,7 +33,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="GKHZ — Ghar Ki Har Zaroorat, Online General Store" />
-    <meta property="og:url" content="https://gkhz-store.github.io" />
+    <meta property="og:url" content="https://gkhz-store.github.io/" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Ghar Ki Har Zaroorat (GKHZ)" />
@@ -407,7 +407,7 @@
       .p-disc-line { margin: 2px 0 0; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
       .p-disc-line s { color: var(--ink-soft); font-weight: 600; font-size: .84rem; }
       .p-photo .disc-tag {
-        position: absolute; top: 8px; inset-inline-end: 8px; z-index: 2;
+        position: absolute; top: 50px; inset-inline-end: 8px; z-index: 2;
         background: var(--sale); color: #fff; font-weight: 800; font-size: .8rem;
         border-radius: 6px; padding: 2px 8px; font-family: "Satoshi", sans-serif;
         box-shadow: 0 1px 5px rgba(0,0,0,.25);
@@ -874,6 +874,10 @@
       .cart-item .qty-num { font-size: .98rem; min-width: 21px; }
       .cart-foot { border-top: 1px solid var(--line); background: var(--card); padding: 15px 17px calc(15px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 9px; }
       .cart-foot .cf-note { margin: 0; color: var(--ink-soft); font-size: .89rem; text-align: center; }
+      .cf-summary { border-top: 1px dashed var(--line); padding-top: 8px; font-size: .92rem; display: flex; flex-direction: column; gap: 3px; }
+      .cf-summary[hidden] { display: none; }
+      .cf-summary .cf-row { display: flex; justify-content: space-between; gap: 10px; }
+      .cf-summary .cf-total { font-weight: 800; }
       .cart-foot .btn { width: 100%; }
 
       /* ---------- (11) chat widget ---------- */
@@ -893,7 +897,7 @@
         width: 14px; height: 14px; border-radius: 50%;
         background: var(--wa); border: 2.5px solid var(--bg);
       }
-      @media (min-width: 760px) { .chat-fab { bottom: 22px; inset-inline-end: 22px; } }
+      @media (min-width: 760px) { .chat-fab { bottom: 22px; inset-inline-end: 22px; } body { padding-bottom: 88px; } }
       @media (max-width: 759px) { .chat-fab { display: none; } }
       .chat-panel {
         position: fixed; inset-inline-end: 12px; z-index: 120;
@@ -1039,7 +1043,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
           </button>
           <a class="brand" href="#" id="brand-home" aria-label="Ghar Ki Har Zaroorat — GKHZ home">
-            <img class="brand-logo" src="assets/gkhz-logo.png" alt="" aria-hidden="true" width="768" height="512" decoding="async" />
+            <img class="brand-logo" src="assets/gkhz-logo.png" alt="GKHZ — Ghar Ki Har Zaroorat logo" width="768" height="512" decoding="async" />
             <span data-en="Ghar Ki Har Zaroorat" data-ur="گھر کی ہر ضرورت">گھر کی ہر ضرورت</span>
             <span class="brand-tagline" data-en="Ghar Ki Har Zaroorat Yahan Se Milegi" data-ur="گھر کی ہر ضرورت یہاں سے ملے گی">Ghar Ki Har Zaroorat Yahan Se Milegi</span>
           </a>
@@ -1066,7 +1070,7 @@
           <div class="head-actions">
             <button type="button" class="btn login-btn" data-soon="login">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
-              <span data-en="Login / Register" data-ur="لاگ ان / رجسٹر">Login / Register</span>
+              <span data-en="Account (optional)" data-ur="اکاؤنٹ (اختیاری)">Account (optional)</span>
             </button>
             <button type="button" class="cart-btn" id="cart-open" aria-haspopup="dialog" aria-label="Cart">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1.6"/><circle cx="19" cy="21" r="1.6"/><path d="M2.5 3h2l2.6 12.5a2 2 0 0 0 2 1.5h8.7a2 2 0 0 0 2-1.6L21.5 7H6"/></svg>
@@ -1092,7 +1096,7 @@
           <a href="#contact" data-anchor="contact" data-en="Contact Us" data-ur="رابطہ">Contact Us</a>
           <button type="button" class="btn login-btn" data-soon="login">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-3.5 4.5-5 8-5s6.5 1.5 8 5"/></svg>
-            <span data-en="Login / Register" data-ur="لاگ ان / رجسٹر">Login / Register</span>
+            <span data-en="Account (optional)" data-ur="اکاؤنٹ (اختیاری)">Account (optional)</span>
           </button>
         </div>
 
@@ -1521,7 +1525,7 @@
                 <h2 data-en="About Us" data-ur="ہمارے بارے میں">ہمارے بارے میں</h2>
               </div>
               <p data-en="Ghar Ki Har Zaroorat (GKHZ) is a small neighbourhood general store in Lahore — dry fruits, Apple Hair Color, cosmetics, silk and stitched suits, winter essentials and everyday groceries, all in one place." data-ur="گھر کی ہر ضرورت (GKHZ) لاہور میں محلے کی چھوٹی سی جنرل اسٹور ہے — خشک میوہ جات، ایپل ہیئر کلر، کاسمیٹکس، سلک اور سلے ہوئے سوٹ، سردیوں کا سامان اور روزمرہ کا سامان، سب ایک ہی جگہ۔">گھر کی ہر ضرورت (GKHZ) لاہور میں محلے کی چھوٹی سی جنرل اسٹور ہے — خشک میوہ جات، ایپل ہیئر کلر، کاسمیٹکس، سلک اور سلے ہوئے سوٹ، سردیوں کا سامان اور روزمرہ کا سامان، سب ایک ہی جگہ۔</p>
-              <p data-en="No sign-up, no account, no online payment: come, order on WhatsApp or call, take your packed order and pay in cash. Shop Smart • Live Better." data-ur="نہ سائن اپ، نہ اکاؤنٹ، نہ آن لائن ادائیگی: آئیں، واٹس ایپ یا کال پر آرڈر کریں، پیک شدہ سامان لیں اور نقد ادائیگی کریں۔ سمارٹ شاپنگ • بہتر زندگی۔">نہ سائن اپ، نہ اکاؤنٹ، نہ آن لائن ادائیگی: آئیں، واٹس ایپ یا کال پر آرڈر کریں، پیک شدہ سامان لیں اور نقد ادائیگی کریں۔ سمارٹ شاپنگ • بہتر زندگی۔</p>
+              <p data-en="No sign-up needed to order: order on WhatsApp or call, and pay by Cash on Delivery, Easypaisa, JazzCash or Bank Transfer. No card payment. Shop Smart • Live Better." data-ur="آرڈر کے لیے سائن اپ ضروری نہیں: واٹس ایپ یا کال پر آرڈر کریں، ادائیگی کیش آن ڈیلیوری، ایزی پیسہ، جیز کیش یا بینک ٹرانسفر سے کریں۔ کارڈ ادائیگی نہیں ہے۔">آرڈر کے لیے سائن اپ ضروری نہیں: واٹس ایپ یا کال پر آرڈر کریں، ادائیگی کیش آن ڈیلیوری، ایزی پیسہ، جیز کیش یا بینک ٹرانسفر سے کریں۔ کارڈ ادائیگی نہیں ہے۔</p>
             </div>
           </div>
         </section>
@@ -1826,7 +1830,7 @@
                   <div class="review-field">
                     <label class="review-label" for="review-photo" data-en="Product photo (optional)" data-ur="سامان کی تصویر (اگر چاہیں)">سامان کی تصویر (اگر چاہیں)</label>
                     <input type="file" id="review-photo" accept="image/*" />
-                    <div id="review-photo-preview" hidden><img id="review-photo-img" alt="" /></div>
+                    <div id="review-photo-preview" hidden><img id="review-photo-img" alt="Review photo preview" /></div>
                     <p class="review-note" data-en="Choose a photo of the product you bought. After WhatsApp opens with your review, attach the same photo in that chat — then it will appear here with your review." data-ur="خریدے ہوئے سامان کی تصویر چنیں۔ ریویو کے ساتھ واٹس ایپ کھلنے پر وہی تصویر اسی چیٹ میں اٹیچ کر دیں — پھر وہ آپ کے ریویو کے ساتھ یہاں دکھائی دے گی۔">خریدے ہوئے سامان کی تصویر چنیں۔ ریویو کے ساتھ واٹس ایپ کھلنے پر وہی تصویر اسی چیٹ میں اٹیچ کر دیں — پھر وہ آپ کے ریویو کے ساتھ یہاں دکھائی دے گی۔</p>
                   </div>
                   <p class="review-hint" id="review-hint" hidden></p>
@@ -2007,10 +2011,15 @@
       <div class="cart-items" id="cart-items"></div>
       <div class="cart-foot">
         <p class="cf-note" data-en="Rates for your items will be confirmed on WhatsApp. Pay in cash when you pick up your order." data-ur="آپ کے سامان کے ریٹ واٹس ایپ پر بتا دیے جائیں گے۔ ادائیگی سامان لیتے وقت نقد ہوگی۔">آپ کے سامان کے ریٹ واٹس ایپ پر بتا دیے جائیں گے۔ ادائیگی سامان لیتے وقت نقد ہوگی۔</p>
+        <div class="cf-summary" id="cf-summary" hidden></div>
         <div class="co-fields" id="co-fields" hidden>
           <label class="co-field">
             <span data-en="Your name" data-ur="آپ کا نام">آپ کا نام</span>
             <input type="text" id="co-name" autocomplete="name" data-en-ph="Name (optional)" data-ur-ph="نام (اختیاری)" placeholder="نام (اختیاری)" aria-label="Name" />
+          </label>
+          <label class="co-field">
+            <span data-en="Phone number" data-ur="فون نمبر">فون نمبر</span>
+            <input type="tel" id="co-phone" autocomplete="tel" dir="ltr" data-en-ph="Phone (optional)" data-ur-ph="فون (اختیاری)" placeholder="فون (اختیاری)" aria-label="Phone number" />
           </label>
           <label class="co-field">
             <span data-en="Delivery address" data-ur="ڈیلیوری کا پتہ">ڈیلیوری کا پتہ</span>
@@ -2719,7 +2728,7 @@
           return '<article class="prod" data-open="' + it.id + '" tabindex="0" role="button" aria-label="' + esc(it[lang]) + '">' +
             photo +
             '<div class="p-body">' +
-              '<h3 class="p-name">' + esc(it[lang]) + '</h3>' +
+              '<div class="p-name">' + esc(it[lang]) + '</div>' +
               '<p class="p-unit">' + esc(unitOf(it)) + '</p>' + descHTML +
               priceBlock +
               '<div class="p-actions">' + actions + '</div>' +
@@ -2801,7 +2810,7 @@
             cosFront.slice(0, 3),
             ITEMS.filter(function (it) { return it.silk; }).slice(0, 2),
             ITEMS.filter(function (it) { return it.stitched; }).slice(0, 2),
-            ITEMS.filter(function (it) { return it.winter; }).slice(0, 2)
+            ITEMS.filter(function (it) { return it.winter && it.price && it.images; }).slice(0, 2)
           ];
           var flashPicks = [], pickRound = 0, pickAdded = true;
           while (flashPicks.length < 12 && pickAdded) {
@@ -3324,6 +3333,7 @@
             cartItemsEl.innerHTML = '<div class="cart-empty">' + ICONS.cart + '<p>' + esc(STR[lang].cartEmpty) + '</p></div>';
             cartSend.setAttribute("disabled", "");
             $("co-fields").hidden = true;
+            $("cf-summary").hidden = true;
             return;
           }
           cartSend.removeAttribute("disabled");
@@ -3355,9 +3365,18 @@
             lines.push(line);
           });
           if (pricedTotal > 0) lines.push((lang === "ur" ? "کل (قیمت والا سامان)" : "Total (priced items)") + ": " + fmtRs(pricedTotal) + " — " + STR[lang].codLine);
+          var sumEl = $("cf-summary");
+          if (pricedTotal > 0) {
+            sumEl.hidden = false;
+            sumEl.innerHTML = '<div class="cf-row"><span>' + (lang === "ur" ? "ذیلی کل (قیمت والا سامان)" : "Subtotal (priced items)") + '</span><span>' + esc(fmtRs(pricedTotal)) + '</span></div>' +
+              '<div class="cf-row"><span>' + (lang === "ur" ? "ڈیلیوری چارجز" : "Delivery charges") + '</span><span>' + (lang === "ur" ? "فاصلے کے حساب سے واٹس ایپ پر" : "By distance, confirmed on WhatsApp") + '</span></div>' +
+              '<div class="cf-row cf-total"><span>' + (lang === "ur" ? "کل" : "Total") + '</span><span>' + esc(fmtRs(pricedTotal)) + ' + ' + (lang === "ur" ? "ڈیلیوری" : "delivery") + '</span></div>';
+          } else { sumEl.hidden = true; }
           var coName = $("co-name").value.trim();
           var coAddr = $("co-address").value.trim();
+          var coPhone = $("co-phone").value.trim();
           if (coName) lines.push((lang === "ur" ? "نام" : "Name") + ": " + coName);
+          if (coPhone) lines.push((lang === "ur" ? "فون" : "Phone") + ": " + coPhone);
           if (coAddr) lines.push((lang === "ur" ? "پتہ" : "Address") + ": " + coAddr);
           cartSend.href = waUrl(lines.join("\n"));
         }
@@ -3378,6 +3397,7 @@
         overlay.addEventListener("click", closeCart);
         $("co-name").addEventListener("input", renderCart);
         $("co-address").addEventListener("input", renderCart);
+        $("co-phone").addEventListener("input", renderCart);
 
         /* ----- plain WhatsApp links (no cart) ----- */
         function refreshWaLinks() {
@@ -4034,7 +4054,7 @@ $("auth-signout").addEventListener("click", function () {
   <p style="margin:12px 0 0"><small>App link: https://gkhz-store.github.io/apps/GKHZ.apk</small></p>
 </section>
 <div id="install-app-bar" style="position:fixed;left:10px;right:10px;bottom:150px;z-index:999;background:#2e1c11;color:#fff;border:2px solid #c9a227;border-radius:14px;padding:10px 12px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 24px rgba(0,0,0,.35)">
-  <img src="assets/icon-192.png" alt="" width="42" height="42" style="border-radius:10px">
+  <img src="assets/icon-192.png" alt="GKHZ — Ghar Ki Har Zaroorat" width="42" height="42" style="border-radius:10px">
   <div style="flex:1;line-height:1.25"><strong>GKHZ App</strong><br><small>Install app — Ghar Ki Har Zaroorat</small></div>
   <a href="apps/GKHZ.apk" download style="background:#c9a227;color:#2e1c11;font-weight:800;text-decoration:none;padding:9px 14px;border-radius:999px">Install App</a>
   <button type="button" id="install-app-close" aria-label="Close" style="background:none;border:0;color:#fff;font-size:20px;cursor:pointer">×</button>
